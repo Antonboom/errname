@@ -1,19 +1,12 @@
 package analyzer
 
 import (
-	"go/ast"
 	"go/types"
 	"strings"
 	"unicode"
-
-	"golang.org/x/tools/go/analysis"
 )
 
 var errorIface = types.Universe.Lookup("error").Type().Underlying().(*types.Interface)
-
-func exprImplementsError(pass *analysis.Pass, e ast.Expr) bool {
-	return typeImplementsError(pass.TypesInfo.TypeOf(e))
-}
 
 func typeImplementsError(t types.Type) bool {
 	return t != nil && types.Implements(t, errorIface)

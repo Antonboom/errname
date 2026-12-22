@@ -16,6 +16,24 @@ $ go install github.com/Antonboom/errname@latest
 $ errname ./...
 ```
 
+By default, errname checks package-level declarations. Use `-include-local-scopes`
+to apply the same naming rules inside functions, methods, and closures.
+
+```sh
+$ errname -include-local-scopes ./...
+```
+
+```go
+func run() error {
+    type parseErr struct{ error }   // use parseError
+    _, validationError := validate() // use err or errValidation
+    return validationError
+}
+```
+
+The flag covers local `var`, `const`, and `type` declarations, plus variables
+introduced by `:=`, including in `range` loops. Reassignments are ignored.
+
 ## Motivation
 
 [The convention](https://go.dev/wiki/Errors#naming) states that
@@ -84,7 +102,7 @@ More examples in [tests](https://github.com/Antonboom/errname/blob/master/pkg/an
 
 <br>
 
-- Only package level variables (and constants) are checked.
+- Local declarations are checked only with `-include-local-scopes`.
 - Initialisms are ignored. As a result, all identifiers in a single case are ignored:
 
 ```go

@@ -13,66 +13,99 @@ import (
 
 // New returns new errname analyzer.
 func New() *analysis.Analyzer {
-	return &analysis.Analyzer{
-		Name:     "errname",
-		Doc:      "Checks that sentinel errors are prefixed with the `Err` and error types are suffixed with the `Error`.",
-		Run:      run,
+	var includeLocalScopes bool
+	a := &analysis.Analyzer{
+		Name: "errname",
+		Doc:  "Checks that sentinel errors are prefixed with the `Err` and error types are suffixed with the `Error`.",
+		Run: func(pass *analysis.Pass) (any, error) {
+			return run(pass, includeLocalScopes)
+		},
 		Requires: []*analysis.Analyzer{inspect.Analyzer},
 	}
+	a.Flags.BoolVar(&includeLocalScopes, "include-local-scopes", false,
+		"also check local error variables, constants, and types")
+	return a
 }
 
-func run(pass *analysis.Pass) (any, error) {
+func run(pass *analysis.Pass, includeLocalScopes bool) (any, error) {
 	insp := pass.ResultOf[inspect.Analyzer].(*inspector.Inspector)
 
 	insp.Nodes([]ast.Node{
 		(*ast.TypeSpec)(nil),
 		(*ast.ValueSpec)(nil),
 		(*ast.FuncDecl)(nil),
+		(*ast.AssignStmt)(nil),
+		(*ast.RangeStmt)(nil),
 	}, func(node ast.Node, push bool) bool {
 		if !push {
 			return false
 		}
 
 		switch v := node.(type) {
-		case *ast.FuncDecl:
-			return false
-
 		case *ast.ValueSpec:
-			if len(v.Names) != 1 {
-				return false
-			}
-			ident := v.Names[0]
-
-			if exprImplementsError(pass, ident) && !isValidErrorVarName(ident.Name) {
-				reportAboutSentinelError(pass, v.Pos(), ident.Name)
-			}
-			return false
-
-		case *ast.TypeSpec:
-			tt := pass.TypesInfo.TypeOf(v.Name)
-			if tt == nil {
-				return false
-			}
-			// NOTE(a.telyshev): Pointer is the hack against Error() method with pointer receiver.
-			if !typeImplementsError(types.NewPointer(tt)) {
-				return false
-			}
-
-			name := v.Name.Name
-			if _, ok := v.Type.(*ast.ArrayType); ok {
-				if !isValidErrorArrayTypeName(name) {
-					reportAboutArrayErrorType(pass, v.Pos(), name)
+			for _, name := range v.Names {
+				obj := pass.TypesInfo.Defs[name]
+				// Preserve the single-name restriction for package-level sentinels.
+				if len(v.Names) > 1 && obj != nil && obj.Parent() == pass.Pkg.Scope() {
+					break
 				}
-			} else if !isValidErrorTypeName(name) {
-				reportAboutErrorType(pass, v.Pos(), name)
+				checkValue(pass, obj)
 			}
-			return false
+		case *ast.TypeSpec:
+			checkType(pass, v)
+		case *ast.AssignStmt:
+			if v.Tok == token.DEFINE {
+				checkShortDecl(pass, v.Lhs...)
+			}
+		case *ast.RangeStmt:
+			if v.Tok == token.DEFINE {
+				checkShortDecl(pass, v.Key, v.Value)
+			}
 		}
 
-		return true
+		// Function bodies can also occur in declaration initializers.
+		return includeLocalScopes
 	})
 
 	return nil, nil //nolint:nilnil // Integration interface of analysis.Analyzer.
+}
+
+func checkShortDecl(pass *analysis.Pass, lhs ...ast.Expr) {
+	for _, expr := range lhs {
+		if id, ok := expr.(*ast.Ident); ok {
+			// Defs excludes variables reused in a short declaration.
+			checkValue(pass, pass.TypesInfo.Defs[id])
+		}
+	}
+}
+
+func checkValue(pass *analysis.Pass, obj types.Object) {
+	if obj == nil || !typeImplementsError(obj.Type()) || isValidErrorVarName(obj.Name()) {
+		return
+	}
+
+	kind := "local"
+	if obj.Parent() == pass.Pkg.Scope() {
+		kind = "sentinel"
+	}
+	reportAboutErrorValue(pass, obj.Pos(), obj.Name(), kind)
+}
+
+func checkType(pass *analysis.Pass, spec *ast.TypeSpec) {
+	tt := pass.TypesInfo.TypeOf(spec.Name)
+	// Check the pointer method set to include Error methods with pointer receivers.
+	if tt == nil || !typeImplementsError(types.NewPointer(tt)) {
+		return
+	}
+
+	name := spec.Name.Name
+	if _, ok := spec.Type.(*ast.ArrayType); ok {
+		if !isValidErrorArrayTypeName(name) {
+			reportAboutArrayErrorType(pass, spec.Pos(), name)
+		}
+	} else if !isValidErrorTypeName(name) {
+		reportAboutErrorType(pass, spec.Pos(), name)
+	}
 }
 
 func reportAboutErrorType(pass *analysis.Pass, typePos token.Pos, typeName string) {
@@ -97,14 +130,14 @@ func reportAboutArrayErrorType(pass *analysis.Pass, typePos token.Pos, typeName 
 	pass.Reportf(typePos, "the error type name `%s` should conform to the %s format", typeName, forms)
 }
 
-func reportAboutSentinelError(pass *analysis.Pass, pos token.Pos, varName string) {
+func reportAboutErrorValue(pass *analysis.Pass, pos token.Pos, varName, kind string) {
 	var form string
 	if startsWithLower(varName) {
 		form = "errXxx"
 	} else {
 		form = "ErrXxx"
 	}
-	pass.Reportf(pos, "the sentinel error name `%s` should conform to the `%s` format", varName, form)
+	pass.Reportf(pos, "the %s error name `%s` should conform to the `%s` format", kind, varName, form)
 }
 
 func startsWithLower(n string) bool {

@@ -32,8 +32,10 @@ func run() error {
 ```
 
 The flag covers local `var`, `const`, and `type` declarations, variables
-introduced by `:=` (including in `range` loops), function parameters,
-method receivers, and named results. Reassignments are ignored.
+introduced by `:=` (including in `range`, `select`, and type switches),
+function parameters, method receivers, and named results. Reassignments are ignored.
+For a type switch, the name is checked once if the variable implements `error` in
+any case.
 
 ## Motivation
 

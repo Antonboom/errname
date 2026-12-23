@@ -12,3 +12,10 @@ func validateSignature(inputErr error) (outputErr error) {
 }
 
 var _ = func(inputErr error) (outputErr error) { return inputErr }
+
+func validateTypeSwitch(value any) {
+	switch switchErr := value.(type) {
+	case error:
+		_ = switchErr
+	}
+}

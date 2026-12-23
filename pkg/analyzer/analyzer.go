@@ -37,6 +37,7 @@ func run(pass *analysis.Pass, includeLocalScopes bool) (any, error) {
 		(*ast.FuncLit)(nil),
 		(*ast.AssignStmt)(nil),
 		(*ast.RangeStmt)(nil),
+		(*ast.TypeSwitchStmt)(nil),
 	}, func(node ast.Node, push bool) bool {
 		if !push {
 			return false
@@ -65,6 +66,8 @@ func run(pass *analysis.Pass, includeLocalScopes bool) (any, error) {
 			if v.Tok == token.DEFINE {
 				checkShortDecl(pass, v.Key, v.Value)
 			}
+		case *ast.TypeSwitchStmt:
+			checkTypeSwitch(pass, v)
 		}
 
 		// Function bodies can also occur in declaration initializers.
@@ -96,9 +99,20 @@ func checkShortDecl(pass *analysis.Pass, lhs ...ast.Expr) {
 	}
 }
 
-func checkValue(pass *analysis.Pass, obj types.Object) {
+func checkTypeSwitch(pass *analysis.Pass, stmt *ast.TypeSwitchStmt) {
+	// Each case has an implicit variable with its own type but the same source name.
+	// Report once if any of these variables implements error.
+	for _, clause := range stmt.Body.List {
+		if checkValue(pass, pass.TypesInfo.Implicits[clause]) {
+			return
+		}
+	}
+}
+
+// checkValue reports whether a naming diagnostic was emitted.
+func checkValue(pass *analysis.Pass, obj types.Object) bool {
 	if obj == nil || !typeImplementsError(obj.Type()) || isValidErrorVarName(obj.Name()) {
-		return
+		return false
 	}
 
 	kind := "local"
@@ -106,22 +120,36 @@ func checkValue(pass *analysis.Pass, obj types.Object) {
 		kind = "sentinel"
 	}
 	reportAboutErrorValue(pass, obj.Pos(), obj.Name(), kind)
+	return true
 }
 
 func checkType(pass *analysis.Pass, spec *ast.TypeSpec) {
 	tt := pass.TypesInfo.TypeOf(spec.Name)
+	if tt == nil {
+		return
+	}
+
+	underlying := tt.Underlying()
+	if iface, ok := underlying.(*types.Interface); ok && !iface.IsMethodSet() {
+		// Constraint-only interfaces cannot be used as error values.
+		return
+	}
+
 	// Check the pointer method set to include Error methods with pointer receivers.
-	if tt == nil || !typeImplementsError(types.NewPointer(tt)) {
+	if !typeImplementsError(tt) && !typeImplementsError(types.NewPointer(tt)) {
 		return
 	}
 
 	name := spec.Name.Name
-	if _, ok := spec.Type.(*ast.ArrayType); ok {
+	switch underlying.(type) {
+	case *types.Array, *types.Slice:
 		if !isValidErrorArrayTypeName(name) {
 			reportAboutArrayErrorType(pass, spec.Pos(), name)
 		}
-	} else if !isValidErrorTypeName(name) {
-		reportAboutErrorType(pass, spec.Pos(), name)
+	default:
+		if !isValidErrorTypeName(name) {
+			reportAboutErrorType(pass, spec.Pos(), name)
+		}
 	}
 }
 

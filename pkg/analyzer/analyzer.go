@@ -4,7 +4,6 @@ import (
 	"go/ast"
 	"go/token"
 	"go/types"
-	"unicode"
 
 	"golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/passes/inspect"
@@ -24,16 +23,12 @@ func New() *analysis.Analyzer {
 func run(pass *analysis.Pass) (any, error) {
 	insp := pass.ResultOf[inspect.Analyzer].(*inspector.Inspector)
 
-	insp.Nodes([]ast.Node{
+	insp.Root().Inspect([]ast.Node{
 		(*ast.TypeSpec)(nil),
 		(*ast.ValueSpec)(nil),
 		(*ast.FuncDecl)(nil),
-	}, func(node ast.Node, push bool) bool {
-		if !push {
-			return false
-		}
-
-		switch v := node.(type) {
+	}, func(c inspector.Cursor) bool {
+		switch v := c.Node().(type) {
 		case *ast.FuncDecl:
 			return false
 
@@ -77,7 +72,7 @@ func run(pass *analysis.Pass) (any, error) {
 
 func reportAboutErrorType(pass *analysis.Pass, typePos token.Pos, typeName string) {
 	var form string
-	if startsWithLower(typeName) {
+	if !token.IsExported(typeName) {
 		form = "xxxError"
 	} else {
 		form = "XxxError"
@@ -88,7 +83,7 @@ func reportAboutErrorType(pass *analysis.Pass, typePos token.Pos, typeName strin
 
 func reportAboutArrayErrorType(pass *analysis.Pass, typePos token.Pos, typeName string) {
 	var forms string
-	if startsWithLower(typeName) {
+	if !token.IsExported(typeName) {
 		forms = "`xxxErrors` or `xxxError`"
 	} else {
 		forms = "`XxxErrors` or `XxxError`"
@@ -99,14 +94,10 @@ func reportAboutArrayErrorType(pass *analysis.Pass, typePos token.Pos, typeName 
 
 func reportAboutSentinelError(pass *analysis.Pass, pos token.Pos, varName string) {
 	var form string
-	if startsWithLower(varName) {
+	if !token.IsExported(varName) {
 		form = "errXxx"
 	} else {
 		form = "ErrXxx"
 	}
 	pass.Reportf(pos, "the sentinel error name `%s` should conform to the `%s` format", varName, form)
-}
-
-func startsWithLower(n string) bool {
-	return unicode.IsLower([]rune(n)[0]) //nolint:gocritic // Source code is Unicode text encoded in UTF-8.
 }

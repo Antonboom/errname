@@ -3,6 +3,7 @@ package analyzer
 import (
 	"go/ast"
 	"go/types"
+	"slices"
 	"strings"
 	"unicode"
 
@@ -25,12 +26,7 @@ func isValidErrorTypeName(s string) bool {
 	}
 
 	words := split(s)
-	wordsCnt := wordsCount(words)
-
-	if wordsCnt["error"] != 1 {
-		return false
-	}
-	return words[len(words)-1] == "error"
+	return slices.Index(words, "error") == len(words)-1
 }
 
 func isValidErrorArrayTypeName(s string) bool {
@@ -39,14 +35,10 @@ func isValidErrorArrayTypeName(s string) bool {
 	}
 
 	words := split(s)
-	wordsCnt := wordsCount(words)
-
-	if wordsCnt["errors"] != 1 && wordsCnt["error"] != 1 {
-		return false
-	}
-
-	lastWord := words[len(words)-1]
-	return lastWord == "errors" || lastWord == "error"
+	last := len(words) - 1
+	return (words[last] == "errors" || words[last] == "error") &&
+		!slices.Contains(words[:last], "error") &&
+		!slices.Contains(words[:last], "errors")
 }
 
 func isValidErrorVarName(s string) bool {
@@ -55,12 +47,7 @@ func isValidErrorVarName(s string) bool {
 	}
 
 	words := split(s)
-	wordsCnt := wordsCount(words)
-
-	if wordsCnt["err"] != 1 {
-		return false
-	}
-	return words[0] == "err"
+	return words[0] == "err" && !slices.Contains(words[1:], "err")
 }
 
 func isInitialism(s string) bool {
@@ -69,27 +56,12 @@ func isInitialism(s string) bool {
 
 func split(s string) []string {
 	var words []string
-	ss := []rune(s)
-
-	var b strings.Builder
-	b.WriteRune(ss[0])
-
-	for _, r := range ss[1:] {
-		if unicode.IsUpper(r) {
-			words = append(words, strings.ToLower(b.String()))
-			b.Reset()
+	start := 0
+	for i, r := range s {
+		if i > 0 && unicode.IsUpper(r) {
+			words = append(words, strings.ToLower(s[start:i]))
+			start = i
 		}
-		b.WriteRune(r)
 	}
-
-	words = append(words, strings.ToLower(b.String()))
-	return words
-}
-
-func wordsCount(w []string) map[string]int {
-	result := make(map[string]int, len(w))
-	for _, ww := range w {
-		result[ww]++
-	}
-	return result
+	return append(words, strings.ToLower(s[start:]))
 }

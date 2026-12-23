@@ -27,6 +27,12 @@ var (
 	outOfSizeError = fmt.Errorf("out of size (max %d)", maxSize) // want "the sentinel error name `outOfSizeError` should conform to the `errXxx` format"
 )
 
+var (
+	ErrReadFile, errWriteFile = errors.New("read file"), errors.New("write file")
+	ErrReadDir, errWriteDir   error
+	readSize, ErrReadSize     = 0, errors.New("read size")
+)
+
 func errInsideFuncIsNotSentinel() error {
 	var lastErr error
 	return lastErr

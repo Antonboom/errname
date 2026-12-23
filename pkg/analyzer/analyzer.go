@@ -34,6 +34,7 @@ func run(pass *analysis.Pass, includeLocalScopes bool) (any, error) {
 		(*ast.TypeSpec)(nil),
 		(*ast.ValueSpec)(nil),
 		(*ast.FuncDecl)(nil),
+		(*ast.FuncLit)(nil),
 		(*ast.AssignStmt)(nil),
 		(*ast.RangeStmt)(nil),
 	}, func(node ast.Node, push bool) bool {
@@ -48,6 +49,14 @@ func run(pass *analysis.Pass, includeLocalScopes bool) (any, error) {
 			}
 		case *ast.TypeSpec:
 			checkType(pass, v)
+		case *ast.FuncDecl:
+			if includeLocalScopes {
+				checkFieldLists(pass, v.Recv, v.Type.Params, v.Type.Results)
+			}
+		case *ast.FuncLit:
+			if includeLocalScopes {
+				checkFieldLists(pass, v.Type.Params, v.Type.Results)
+			}
 		case *ast.AssignStmt:
 			if v.Tok == token.DEFINE {
 				checkShortDecl(pass, v.Lhs...)
@@ -63,6 +72,19 @@ func run(pass *analysis.Pass, includeLocalScopes bool) (any, error) {
 	})
 
 	return nil, nil //nolint:nilnil // Integration interface of analysis.Analyzer.
+}
+
+func checkFieldLists(pass *analysis.Pass, lists ...*ast.FieldList) {
+	for _, list := range lists {
+		if list == nil {
+			continue
+		}
+		for _, field := range list.List {
+			for _, name := range field.Names {
+				checkValue(pass, pass.TypesInfo.Defs[name])
+			}
+		}
+	}
 }
 
 func checkShortDecl(pass *analysis.Pass, lhs ...ast.Expr) {

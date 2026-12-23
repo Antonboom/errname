@@ -1,6 +1,7 @@
 package analyzer
 
 import (
+	"slices"
 	"testing"
 )
 
@@ -154,6 +155,8 @@ func Test_isValidErrorTypeName_validTypes(t *testing.T) {
 		"writeError",
 		"writerWithReadFromError",
 		"zipError",
+		"ОшибкаError",
+		"échecError",
 	} {
 		if !isValidErrorTypeName(tt) {
 			t.Errorf("%q must be valid error type name", tt)
@@ -177,6 +180,8 @@ func Test_isValidErrorTypeName_invalidTypes(t *testing.T) {
 		"withStackErr",
 		"withStackERR",
 		"withStackERROR",
+		"ÉchecErr",
+		"ОшибкаErrorError",
 	} {
 		if isValidErrorTypeName(tt) {
 			t.Errorf("%q must be invalid error type name", tt)
@@ -192,6 +197,7 @@ func Test_isValidErrorArrayTypeName(t *testing.T) {
 		"errors",
 		"IncompatiblePairError",
 		"multiError",
+		"ÉchecErrors",
 	} {
 		if !isValidErrorArrayTypeName(tt) {
 			t.Errorf("%q must be valid error array type name", tt)
@@ -205,6 +211,12 @@ func Test_isValidErrorArrayTypeName(t *testing.T) {
 		"ErrorsOfProcessing",
 		"processingErrs",
 		"ValidationErr",
+		"ValidationErrorErrors",
+		"ValidationErrorsErrorErrors",
+		"ValidationErrorsErrorsError",
+		"ValidationErrorsError",
+		"ValidationErrorsErrors",
+		"ValidationErrorError",
 	} {
 		if isValidErrorArrayTypeName(tt) {
 			t.Errorf("%q must be invalid error array type name", tt)
@@ -537,6 +549,8 @@ func Test_isValidErrorVarName_validVars(t *testing.T) {
 		"errWriteHole",
 		"errZeroParam",
 		"errZeroSegLen",
+		"errÉchec",
+		"ErrОшибка",
 	} {
 		if !isValidErrorVarName(tt) {
 			t.Errorf("%q must be valid error var name", tt)
@@ -576,6 +590,8 @@ func Test_isValidErrorVarName_invalidVars(t *testing.T) {
 		"viewERR",
 		"viewERROR",
 		"viewError",
+		"échecErr",
+		"ErrОшибкаErr",
 	} {
 		if isValidErrorVarName(tt) {
 			t.Errorf("%q must be invalid error var name", tt)
@@ -600,6 +616,26 @@ func Test_isInitialism(t *testing.T) {
 		t.Run(tt.in, func(t *testing.T) {
 			if isInitialism(tt.in) != tt.expected {
 				t.Fail()
+			}
+		})
+	}
+}
+
+func Test_split(t *testing.T) {
+	for _, tt := range []struct {
+		in   string
+		want []string
+	}{
+		{"ParseHTTP", []string{"parse", "h", "t", "t", "p"}},
+		{"http2GoAwayError", []string{"http2", "go", "away", "error"}},
+		{"errÉchecIO", []string{"err", "échec", "i", "o"}},
+		{"ОшибкаError", []string{"ошибка", "error"}},
+		{"ǅeltaError", []string{"ǆelta", "error"}},
+		{"_badType", []string{"_bad", "type"}},
+	} {
+		t.Run(tt.in, func(t *testing.T) {
+			if got := split(tt.in); !slices.Equal(got, tt.want) {
+				t.Errorf("split(%q) = %q, want %q", tt.in, got, tt.want)
 			}
 		})
 	}

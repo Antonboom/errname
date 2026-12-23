@@ -44,12 +44,7 @@ func run(pass *analysis.Pass, includeLocalScopes bool) (any, error) {
 		switch v := node.(type) {
 		case *ast.ValueSpec:
 			for _, name := range v.Names {
-				obj := pass.TypesInfo.Defs[name]
-				// Preserve the single-name restriction for package-level sentinels.
-				if len(v.Names) > 1 && obj != nil && obj.Parent() == pass.Pkg.Scope() {
-					break
-				}
-				checkValue(pass, obj)
+				checkValue(pass, pass.TypesInfo.Defs[name])
 			}
 		case *ast.TypeSpec:
 			checkType(pass, v)

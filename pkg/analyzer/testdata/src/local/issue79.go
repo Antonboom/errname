@@ -3,7 +3,7 @@ package local
 import stderrors "errors"
 
 var packageErr = stderrors.New("package") // want "the sentinel error name `packageErr` should conform to the `errXxx` format"
-var firstErr, secondErr error             // Multi-name package declarations are still ignored.
+var firstErr, secondErr error             // want "the sentinel error name `firstErr` should conform to the `errXxx` format" "the sentinel error name `secondErr` should conform to the `errXxx` format"
 
 func validate() (int, error) { return 0, nil }
 

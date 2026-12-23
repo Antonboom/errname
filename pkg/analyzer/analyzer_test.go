@@ -9,6 +9,7 @@ import (
 func TestErrName(t *testing.T) {
 	pkgs := []string{
 		"regular",
+		"multi-name",
 		"unusual/errortype",
 		"unusual/generics",
 		"unusual/newfunc",
@@ -21,5 +22,5 @@ func TestIncludeLocalScopes(t *testing.T) {
 	if err := a.Flags.Set("include-local-scopes", "true"); err != nil {
 		t.Fatal(err)
 	}
-	analysistest.Run(t, analysistest.TestData(), a, "local")
+	analysistest.Run(t, analysistest.TestData(), a, "local", "multi-name")
 }

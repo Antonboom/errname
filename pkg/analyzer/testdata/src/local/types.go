@@ -16,7 +16,8 @@ func localTypes() {
 		aliasError      = error
 		pointerAlias    = *requestError[int] // want "the error type name `pointerAlias` should conform to the `xxxError` format"
 		pointerError    = *requestError[int]
-		valueAlias      = codeError  // want "the error type name `valueAlias` should conform to the `xxxError` format"
+		valueAlias      = codeError // want "the error type name `valueAlias` should conform to the `xxxError` format"
+		valueError      = codeError
 		listAlias       = listErrors // want "the error type name `listAlias` should conform to the `xxxErrors` or `xxxError` format"
 		localListErrors = listErrors
 		pairAlias       = pairErrors // want "the error type name `pairAlias` should conform to the `xxxErrors` or `xxxError` format"
@@ -29,4 +30,15 @@ func localTypes() {
 			~string
 		}
 	)
+}
+
+func constrainedAliases[T interface {
+	error
+	~string
+}](errInput T) {
+	type inputAlias = T // want "the error type name `inputAlias` should conform to the `xxxError` format"
+	type inputError = T
+	var errFirst inputAlias = errInput
+	var errSecond inputError = errInput
+	_, _ = errFirst, errSecond
 }

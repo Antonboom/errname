@@ -40,6 +40,10 @@ func (TimeoutError[REQ, RESP]) Error() string  { return "timeouted" }
 type ValErr[A, B, C, D, E, F any] struct{}     //  want "the error type name `ValErr` should conform to the `XxxError` format"
 func (ValErr[A, B, C, D, E, F]) Error() string { return "boom!" }
 
+type ValError[A, B, C, D, E, F any] struct{}
+
+func (ValError[A, B, C, D, E, F]) Error() string { return "boom!" }
+
 var (
 	ErrTimeout error = &timeoutErr[*http.Request, *http.Response]{err: context.DeadlineExceeded, sending: false}
 	tErr       error = &timeoutErr[string, string]{err: context.DeadlineExceeded, sending: true} // want "the sentinel error name `tErr` should conform to the `errXxx` format"

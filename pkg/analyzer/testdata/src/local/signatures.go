@@ -14,10 +14,23 @@ func namedResults() (errOpen, closeErr error) { // want "the local error name `c
 	return nil, nil
 }
 
+func validArguments(errRead, errWrite error, _ error, plainValue string, errorValues ...error) (count int, ErrResult error) {
+	n, ErrResult := validate()
+	return n, ErrResult
+}
+
+func validNamedResults() (errOpen, errClose error) {
+	return nil, nil
+}
+
 func unnamed(error) error { return nil }
 
 func (validator) method(methodErr error) (errMethod error) { // want "the local error name `methodErr` should conform to the `errXxx` format"
 	return methodErr
+}
+
+func (validator) validMethod(errMethod error) (errResult error) {
+	return errMethod
 }
 
 func (receiverErr *requestError[T]) withError(err error) error { // want "the local error name `receiverErr` should conform to the `errXxx` format"
@@ -30,6 +43,10 @@ func (errReceiver *requestError[T]) anotherMethod(err error) error {
 
 var functionLiteral = func(callbackErr error) (resultErr error) { // want "the local error name `callbackErr` should conform to the `errXxx` format" "the local error name `resultErr` should conform to the `errXxx` format"
 	return callbackErr
+}
+
+var validFunctionLiteral = func(errCallback error) (errResult error) {
+	return errCallback
 }
 
 // Names in function types, interface methods and struct fields do not introduce

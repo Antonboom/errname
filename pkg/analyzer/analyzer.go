@@ -119,14 +119,15 @@ func checkValue(pass *analysis.Pass, obj types.Object) bool {
 }
 
 func checkType(pass *analysis.Pass, spec *ast.TypeSpec) {
-	tt := pass.TypesInfo.TypeOf(spec.Name)
+	tt := types.Unalias(pass.TypesInfo.TypeOf(spec.Name))
 	if tt == nil {
 		return
 	}
 
 	underlying := tt.Underlying()
-	if iface, ok := underlying.(*types.Interface); ok && !iface.IsMethodSet() {
-		// Constraint-only interfaces cannot be used as error values.
+	// A type parameter can be used as a value even if its constraint cannot.
+	_, isParam := tt.(*types.TypeParam)
+	if iface, ok := underlying.(*types.Interface); ok && !isParam && !iface.IsMethodSet() {
 		return
 	}
 

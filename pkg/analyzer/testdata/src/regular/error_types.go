@@ -33,6 +33,10 @@ type WrappedError interface{ error }
 type ErrorAlias = error // want "the error type name `ErrorAlias` should conform to the `XxxError` format"
 type AliasError = error
 
+type SomeTypeError = SomeTypeWithPtr
+type WrappedDeadlineError struct{ timeoutErr }
+type embeddedError struct{ error }
+
 func (s *SomeTypeWithPtr) Error() string { return "SomeTypeWithPtr" }
 
 type timeoutErr struct { // want "the error type name `timeoutErr` should conform to the `xxxError` format"

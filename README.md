@@ -16,7 +16,7 @@ $ go install github.com/Antonboom/errname@latest
 $ errname ./...
 ```
 
-By default, errname checks package-level declarations. Use `-include-local-scopes`
+By default, `errname` checks package-level declarations. Use `-include-local-scopes`
 to apply the same naming rules inside functions, methods, and closures.
 
 ```sh

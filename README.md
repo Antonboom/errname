@@ -16,43 +16,12 @@ $ go install github.com/Antonboom/errname@latest
 $ errname ./...
 ```
 
-By default, `errname` checks package-level declarations. Use `-include-local-scopes`
-to check names inside functions, methods, and closures.
+By default, `errname` checks package-level declarations. To also check local names, use
+[`-include-local-scopes`](#local-error-names).
 
 ```sh
 $ errname -include-local-scopes ./...
-$ errname -include-local-scopes -local-errors-pattern='^.*\p{Ll}Err(or)?$' ./...
-$ errname -include-local-scopes -local-errors-pattern='^err\p{Lu}.*$' ./...
 ```
-
-```go
-func run() error {
-    type parseErr struct{ error }   // use parseError
-    _, validationError := validate() // use err or validationErr
-    return validationError
-}
-```
-
-Use `-local-errors-pattern` to match local error variables and constants against a Go regular expression.
-
-| Pattern | Accepted names | Reported name |
-|---|---|---|
-| `^.*\p{Ll}Err$` (default) | `err`, `validationErr`, `ValidationErr` | `errValidation` |
-| `^.*\p{Ll}Err(or)?$` | `err`, `validationErr`, `validationError` | `errValidation` |
-| `^err\p{Lu}.*$` | `err`, `errValidation` | `validationErr`, `ErrValidation` |
-
-`\p{Ll}` requires a lowercase letter immediately before `Err`. `\p{Lu}` requires an uppercase
-letter immediately after `err`. Both classes support Unicode. For example, `readHttpErr`
-matches the default pattern, while `readHTTPErr` and `read2Err` trigger a diagnostic.
-
-The pattern takes effect only with `-include-local-scopes`. Matching is case-sensitive by default.
-Use anchors to match the entire name. The single-case exception applies to every pattern.
-
-The flag covers local `var`, `const`, and `type` declarations, variables
-introduced by `:=` (including in `range`, `select`, and type switches),
-function parameters, and named results. Method receivers and reassignments are ignored.
-For a type switch, the name is checked once if the variable implements `error` in
-any case.
 
 ## Motivation
 
@@ -114,6 +83,51 @@ var ErrInvalidURL = errors.New("invalid url") // or errInvalidURL
 ```
 
 More examples in [tests](https://github.com/Antonboom/errname/blob/master/pkg/analyzer/facts_test.go).
+
+## Local error names
+
+The [Go naming convention](https://go.dev/wiki/Errors#naming) recommends `Err` or `err`
+for error variables but leaves the choice of a pattern for local names open.
+When we reviewed the Go and Kubernetes sources, we found that this choice varies by project.
+Even the Go standard library uses both `errRead` in [encoding/csv](https://go.dev/src/encoding/csv/reader.go#L304)
+and `readErr` in [os](https://go.dev/src/os/removeall_at.go#L111).
+
+Since this is a matter of project style, local checks are off by default.
+Enable `-include-local-scopes` to check names inside functions, methods, and closures.
+
+```sh
+$ errname -include-local-scopes -local-errors-pattern='^.*\p{Ll}Err(or)?$' ./...
+$ errname -include-local-scopes -local-errors-pattern='^err\p{Lu}.*$' ./...
+```
+
+```go
+func run() error {
+    type parseErr struct{ error }   // use parseError
+    _, validationError := validate() // use err or validationErr
+    return validationError
+}
+```
+
+Use `-local-errors-pattern` to match local error variables and constants against a Go regular expression.
+
+| Pattern | Accepted names | Reported name |
+|---|---|---|
+| `^.*\p{Ll}Err$` (default) | `err`, `validationErr`, `ValidationErr` | `errValidation` |
+| `^.*\p{Ll}Err(or)?$` | `err`, `validationErr`, `validationError` | `errValidation` |
+| `^err\p{Lu}.*$` | `err`, `errValidation` | `validationErr`, `ErrValidation` |
+
+`\p{Ll}` requires a lowercase letter immediately before `Err`. `\p{Lu}` requires an uppercase
+letter immediately after `err`. Both classes support Unicode. For example, `readHttpErr`
+matches the default pattern, while `readHTTPErr` and `read2Err` trigger a diagnostic.
+
+The pattern takes effect only with `-include-local-scopes`. Matching is case-sensitive by default.
+Use anchors to match the entire name. The single-case exception applies to every pattern.
+
+The flag covers local `var`, `const`, and `type` declarations, variables
+introduced by `:=` (including in `range`, `select`, and type switches),
+function parameters, and named results. Method receivers and reassignments are ignored.
+For a type switch, the name is checked once if the variable implements `error` in
+any case.
 
 ## Assumptions
 

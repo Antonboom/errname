@@ -130,7 +130,8 @@ func (ch checker) checkValue(obj types.Object) bool {
 	if isInitialism(name) || ch.pattern.MatchString(name) {
 		return false
 	}
-	ch.pass.Reportf(obj.Pos(), "the local error name `%s` should match the pattern `%s`", name, ch.pattern)
+	ch.pass.Reportf(obj.Pos(), "the local error name `%s` should match the pattern `%s` (check the config)",
+		name, ch.pattern)
 	return true
 }
 

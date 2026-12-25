@@ -29,7 +29,7 @@ func run(errRead error) (ErrResult error) { // want "the local error name `errRe
 	var errWrite, writeErr error     // want "the local error name `errWrite` should match the pattern"
 	const errCode codeError = "code" // want "the local error name `errCode` should match the pattern"
 	const codeErr codeError = "code"
-	errParse := errors.New("parse") // want "the local error name `errParse` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$`"
+	errParse := errors.New("parse") // want "the local error name `errParse` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$` \\(check the config\\)"
 	parseErr := errors.New("parse")
 	_, _, _, _ = errWrite, writeErr, errParse, parseErr
 	return errRead

@@ -34,12 +34,15 @@ func isValidErrorArrayTypeName(s string) bool {
 		!slices.Contains(words[:last], "errors")
 }
 
-func isValidErrorVarName(s string) bool {
+func (p localErrorsPattern) isValid(s string) bool {
 	if isInitialism(s) {
 		return true
 	}
 
 	words := split(s)
+	if p == prefix {
+		return slices.Index(words, "err") == len(words)-1
+	}
 	return words[0] == "err" && !slices.Contains(words[1:], "err")
 }
 

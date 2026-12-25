@@ -17,10 +17,11 @@ $ errname ./...
 ```
 
 By default, `errname` checks package-level declarations. Use `-include-local-scopes`
-to apply the same naming rules inside functions, methods, and closures.
+to check names inside functions, methods, and closures.
 
 ```sh
 $ errname -include-local-scopes ./...
+$ errname -include-local-scopes -local-errors-pattern=prefix ./...
 ```
 
 ```go
@@ -30,6 +31,16 @@ func run() error {
     return validationError
 }
 ```
+
+Use `-local-errors-pattern` to choose how to name local error variables and constants.
+
+| Pattern | Accepted names | Reported name |
+|---|---|---|
+| `suffix` (default) | `err`, `errValidation`, `ErrValidation` | `validationErr` |
+| `prefix` | `err`, `validationErr`, `ValidationErr` | `errValidation` |
+
+The pattern takes effect only with `-include-local-scopes`. Package-level sentinel errors
+always use the `Err` or `err` prefix.
 
 The flag covers local `var`, `const`, and `type` declarations, variables
 introduced by `:=` (including in `range`, `select`, and type switches),
@@ -144,7 +155,10 @@ var ErrExecQuery = errors.New("exec query error")
 var ErrGdfjnskjdfskf = errors.New("strange error") // on the developer's conscience
 ```
 
-- For error types over array/slice the `Errors` suffix is also allowed:
+- Error types based on arrays and slices can also use the `Errors` suffix.
+  With `-local-errors-pattern=prefix`, local array and slice error types follow the
+  regular `Error` suffix rule. This includes local aliases. Package-level types
+  still accept both suffixes.
 
 ```go
 // Bad.

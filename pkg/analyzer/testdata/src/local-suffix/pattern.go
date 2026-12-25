@@ -29,7 +29,7 @@ func run(errRead error) (ErrResult error) { // want "the local error name `errRe
 	var errWrite, writeErr error     // want "the local error name `errWrite` should match the pattern"
 	const errCode codeError = "code" // want "the local error name `errCode` should match the pattern"
 	const codeErr codeError = "code"
-	errParse := errors.New("parse") // want "the local error name `errParse` should match the pattern `\\^\\.\\*Err\\$`"
+	errParse := errors.New("parse") // want "the local error name `errParse` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$`"
 	parseErr := errors.New("parse")
 	_, _, _, _ = errWrite, writeErr, errParse, parseErr
 	return errRead
@@ -40,6 +40,13 @@ func validRun(readErr error) (ResultErr error) {
 	errReadErr := err
 	_ = errReadErr
 	return readErr
+}
+
+func suffixBoundary(ошибкаErr, readHttpErr error) {
+	var readHTTPErr error // want "the local error name `readHTTPErr` should match the pattern"
+	var read2Err error    // want "the local error name `read2Err` should match the pattern"
+	var read_Err error    // want "the local error name `read_Err` should match the pattern"
+	_, _, _ = readHTTPErr, read2Err, read_Err
 }
 
 func controlFlow(value any) {

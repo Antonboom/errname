@@ -25,6 +25,13 @@ func validNamedResults() (errOpen, errClose error) {
 
 func unnamed(error) error { return nil }
 
+func prefixBoundary(errЧтение, errHTTP error) {
+	var err2Read error  // want "the local error name `err2Read` should match the pattern"
+	var err_Read error  // want "the local error name `err_Read` should match the pattern"
+	var errorRead error // want "the local error name `errorRead` should match the pattern"
+	_, _, _ = err2Read, err_Read, errorRead
+}
+
 func (validator) method(methodErr error) (errMethod error) { // want "the local error name `methodErr` should match the pattern"
 	return methodErr
 }

@@ -37,10 +37,10 @@ func TestLocalErrorsPattern(t *testing.T) {
 		locals  bool
 		pkgs    []string
 	}{
-		{"suffix", "^.*Err$", true, []string{localSuffix, multiName}},
-		{"prefix", "^[eE]rr.*$", true, []string{"local", multiName}},
-		{"custom", "^.*Err(or)?$", true, []string{"local-pattern"}},
-		{"packageOnly", "^err.*$", false, []string{"regular", multiName}},
+		{"suffix", `^.*\p{Ll}Err$`, true, []string{localSuffix, multiName}},
+		{"prefix", `^[eE]rr\p{Lu}.*$`, true, []string{"local", multiName}},
+		{"custom", `^.*\p{Ll}Err(or)?$`, true, []string{"local-pattern"}},
+		{"packageOnly", `^err\p{Lu}.*$`, false, []string{"regular", multiName}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			a := New()

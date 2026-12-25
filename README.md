@@ -21,8 +21,8 @@ to check names inside functions, methods, and closures.
 
 ```sh
 $ errname -include-local-scopes ./...
-$ errname -include-local-scopes -local-errors-pattern='^.*Err(or)?$' ./...
-$ errname -include-local-scopes -local-errors-pattern='^err.*$' ./...
+$ errname -include-local-scopes -local-errors-pattern='^.*\p{Ll}Err(or)?$' ./...
+$ errname -include-local-scopes -local-errors-pattern='^err\p{Lu}.*$' ./...
 ```
 
 ```go
@@ -37,9 +37,13 @@ Use `-local-errors-pattern` to match local error variables and constants against
 
 | Pattern | Accepted names | Reported name |
 |---|---|---|
-| `^.*Err$` (default) | `err`, `validationErr`, `ValidationErr` | `errValidation` |
-| `^.*Err(or)?$` | `err`, `validationErr`, `validationError` | `errValidation` |
-| `^err.*$` | `err`, `errValidation` | `validationErr`, `ErrValidation` |
+| `^.*\p{Ll}Err$` (default) | `err`, `validationErr`, `ValidationErr` | `errValidation` |
+| `^.*\p{Ll}Err(or)?$` | `err`, `validationErr`, `validationError` | `errValidation` |
+| `^err\p{Lu}.*$` | `err`, `errValidation` | `validationErr`, `ErrValidation` |
+
+`\p{Ll}` requires a lowercase letter immediately before `Err`. `\p{Lu}` requires an uppercase
+letter immediately after `err`. Both classes support Unicode. For example, `readHttpErr`
+matches the default pattern, while `readHTTPErr` and `read2Err` trigger a diagnostic.
 
 The pattern takes effect only with `-include-local-scopes`. Matching is case-sensitive by default.
 Use anchors to match the entire name. The single-case exception applies to every pattern.
@@ -147,7 +151,7 @@ func NewDecodeError() error {
 
 - Package-level sentinel errors and error types require a unique prefix or suffix.
   Local error variables and constants follow the configured regular expression.
-  For example, `errReadErr` matches the default `^.*Err$` pattern.
+  For example, `errReadErr` matches the default `^.*\p{Ll}Err$` pattern.
 
 ```go
 // Bad.

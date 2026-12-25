@@ -25,7 +25,7 @@ func New() *analysis.Analyzer {
 	}
 	a.Flags.BoolVar(&includeLocalScopes, "include-local-scopes", false,
 		"also check local error variables, constants, and types")
-	a.Flags.TextVar(&pattern, "local-errors-pattern", regexp.MustCompile(`^.*Err$`),
+	a.Flags.TextVar(&pattern, "local-errors-pattern", regexp.MustCompile(`^.*\p{Ll}Err$`),
 		"regular expression for local error names with -include-local-scopes")
 	return a
 }

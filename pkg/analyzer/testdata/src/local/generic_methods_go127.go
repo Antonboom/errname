@@ -2,7 +2,7 @@
 
 package local
 
-func (validator) transform[T error](inputErr T) (outputErr T) { // want "the local error name `inputErr` should conform to the `errXxx` format" "the local error name `outputErr` should conform to the `errXxx` format"
+func (validator) transform[T error](inputErr T) (outputErr T) { // want "the local error name `inputErr` should match the pattern" "the local error name `outputErr` should match the pattern"
 	return inputErr
 }
 

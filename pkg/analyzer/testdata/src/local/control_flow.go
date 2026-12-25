@@ -1,19 +1,19 @@
 package local
 
 func controlFlow(ch <-chan error) {
-	if _, conditionErr := validate(); conditionErr != nil { // want "the local error name `conditionErr` should conform to the `errXxx` format"
+	if _, conditionErr := validate(); conditionErr != nil { // want "the local error name `conditionErr` should match the pattern"
 		return
 	}
 	if _, errCondition := validate(); errCondition != nil {
 		return
 	}
 
-	for _, loopErr := validate(); loopErr != nil; loopErr = nil { // want "the local error name `loopErr` should conform to the `errXxx` format"
+	for _, loopErr := validate(); loopErr != nil; loopErr = nil { // want "the local error name `loopErr` should match the pattern"
 	}
 	for _, errLoop := validate(); errLoop != nil; errLoop = nil {
 	}
 
-	switch _, switchErr := validate(); switchErr { // want "the local error name `switchErr` should conform to the `errXxx` format"
+	switch _, switchErr := validate(); switchErr { // want "the local error name `switchErr` should match the pattern"
 	case nil:
 	}
 	switch _, errSwitch := validate(); errSwitch {
@@ -21,9 +21,9 @@ func controlFlow(ch <-chan error) {
 	}
 
 	select {
-	case receiveErr := <-ch: // want "the local error name `receiveErr` should conform to the `errXxx` format"
+	case receiveErr := <-ch: // want "the local error name `receiveErr` should match the pattern"
 		_ = receiveErr
-	case receivedErr, ok := <-ch: // want "the local error name `receivedErr` should conform to the `errXxx` format"
+	case receivedErr, ok := <-ch: // want "the local error name `receivedErr` should match the pattern"
 		_, _ = receivedErr, ok
 	case errReceive := <-ch:
 		_ = errReceive
@@ -31,21 +31,21 @@ func controlFlow(ch <-chan error) {
 		_, _ = errReceived, ok
 	}
 
-	for keyErr, valueErr := range map[error]error{} { // want "the local error name `keyErr` should conform to the `errXxx` format" "the local error name `valueErr` should conform to the `errXxx` format"
+	for keyErr, valueErr := range map[error]error{} { // want "the local error name `keyErr` should match the pattern" "the local error name `valueErr` should match the pattern"
 		_, _ = keyErr, valueErr
 	}
 	for errKey, errValue := range map[error]error{} {
 		_, _ = errKey, errValue
 	}
 
-	for iteratorErr := range func(yield func(error) bool) { yield(nil) } { // want "the local error name `iteratorErr` should conform to the `errXxx` format"
+	for iteratorErr := range func(yield func(error) bool) { yield(nil) } { // want "the local error name `iteratorErr` should match the pattern"
 		_ = iteratorErr
 	}
 	for errIterator := range func(yield func(error) bool) { yield(nil) } {
 		_ = errIterator
 	}
 
-	var assignedErr error // want "the local error name `assignedErr` should conform to the `errXxx` format"
+	var assignedErr error // want "the local error name `assignedErr` should match the pattern"
 	var errAssigned error
 	select {
 	case assignedErr = <-ch:
@@ -59,7 +59,7 @@ func controlFlow(ch <-chan error) {
 	_, _ = assignedErr, errAssigned
 }
 
-func constrained[ErrorType error](genericErr ErrorType) (errResult ErrorType) { // want "the local error name `genericErr` should conform to the `errXxx` format"
+func constrained[ErrorType error](genericErr ErrorType) (errResult ErrorType) { // want "the local error name `genericErr` should match the pattern"
 	return genericErr
 }
 

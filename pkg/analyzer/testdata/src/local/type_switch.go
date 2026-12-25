@@ -1,7 +1,7 @@
 package local
 
 func typeSwitches(value any, errInput error) {
-	switch switchErr := value.(type) { // want "the local error name `switchErr` should conform to the `errXxx` format"
+	switch switchErr := value.(type) { // want "the local error name `switchErr` should match the pattern"
 	case string:
 		_ = switchErr
 	case error:
@@ -34,7 +34,7 @@ func typeSwitches(value any, errInput error) {
 		_ = nonErrorValue
 	}
 
-	switch concreteErr := value.(type) { // want "the local error name `concreteErr` should conform to the `errXxx` format"
+	switch concreteErr := value.(type) { // want "the local error name `concreteErr` should match the pattern"
 	case *requestError[int]:
 		_ = concreteErr
 	}
@@ -43,7 +43,7 @@ func typeSwitches(value any, errInput error) {
 		_ = errConcrete
 	}
 
-	switch multiCaseErr := errInput.(type) { // want "the local error name `multiCaseErr` should conform to the `errXxx` format"
+	switch multiCaseErr := errInput.(type) { // want "the local error name `multiCaseErr` should match the pattern"
 	case codeError, *requestError[int]:
 		_ = multiCaseErr
 	}
@@ -52,7 +52,7 @@ func typeSwitches(value any, errInput error) {
 		_ = errMultiCase
 	}
 
-	switch nilCaseErr := errInput.(type) { // want "the local error name `nilCaseErr` should conform to the `errXxx` format"
+	switch nilCaseErr := errInput.(type) { // want "the local error name `nilCaseErr` should match the pattern"
 	case nil:
 		_ = nilCaseErr
 	}
@@ -61,7 +61,7 @@ func typeSwitches(value any, errInput error) {
 		_ = errNilCase
 	}
 
-	switch defaultCaseErr := errInput.(type) { // want "the local error name `defaultCaseErr` should conform to the `errXxx` format"
+	switch defaultCaseErr := errInput.(type) { // want "the local error name `defaultCaseErr` should match the pattern"
 	default:
 		_ = defaultCaseErr
 	}
@@ -74,7 +74,7 @@ func typeSwitches(value any, errInput error) {
 	case error:
 	}
 
-	switch _, initErr := validate(); guardErr := any(initErr).(type) { // want "the local error name `initErr` should conform to the `errXxx` format" "the local error name `guardErr` should conform to the `errXxx` format"
+	switch _, initErr := validate(); guardErr := any(initErr).(type) { // want "the local error name `initErr` should match the pattern" "the local error name `guardErr` should match the pattern"
 	case error:
 		n, guardErr := validate()
 		_, _ = n, guardErr

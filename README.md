@@ -21,7 +21,8 @@ to check names inside functions, methods, and closures.
 
 ```sh
 $ errname -include-local-scopes ./...
-$ errname -include-local-scopes -local-errors-pattern=prefix ./...
+$ errname -include-local-scopes -local-errors-pattern='^.*Err(or)?$' ./...
+$ errname -include-local-scopes -local-errors-pattern='^err.*$' ./...
 ```
 
 ```go
@@ -32,19 +33,20 @@ func run() error {
 }
 ```
 
-Use `-local-errors-pattern` to choose how to name local error variables and constants.
+Use `-local-errors-pattern` to match local error variables and constants against a Go regular expression.
 
 | Pattern | Accepted names | Reported name |
 |---|---|---|
-| `suffix` (default) | `err`, `validationErr`, `ValidationErr` | `errValidation` |
-| `prefix` | `err`, `errValidation`, `ErrValidation` | `validationErr` |
+| `^.*Err$` (default) | `err`, `validationErr`, `ValidationErr` | `errValidation` |
+| `^.*Err(or)?$` | `err`, `validationErr`, `validationError` | `errValidation` |
+| `^err.*$` | `err`, `errValidation` | `validationErr`, `ErrValidation` |
 
-The pattern takes effect only with `-include-local-scopes`. Package-level sentinel errors
-always use the `Err` or `err` prefix.
+The pattern takes effect only with `-include-local-scopes`. Matching is case-sensitive by default.
+Use anchors to match the entire name. The single-case exception applies to every pattern.
 
 The flag covers local `var`, `const`, and `type` declarations, variables
 introduced by `:=` (including in `range`, `select`, and type switches),
-function parameters, method receivers, and named results. Reassignments are ignored.
+function parameters, and named results. Method receivers and reassignments are ignored.
 For a type switch, the name is checked once if the variable implements `error` in
 any case.
 
@@ -143,8 +145,9 @@ func NewDecodeError() error {
 }
 ```
 
-- Linter only checks the correctness of the suffix and prefix and their **uniqueness**. The logical meaning of the
-  identifier remains on the developer's conscience:
+- Package-level sentinel errors and error types require a unique prefix or suffix.
+  Local error variables and constants follow the configured regular expression.
+  For example, `errReadErr` matches the default `^.*Err$` pattern.
 
 ```go
 // Bad.
@@ -156,9 +159,7 @@ var ErrGdfjnskjdfskf = errors.New("strange error") // on the developer's conscie
 ```
 
 - Error types based on arrays and slices can also use the `Errors` suffix.
-  With `-local-errors-pattern=prefix`, local array and slice error types follow the
-  regular `Error` suffix rule. This includes local aliases. Package-level types
-  still accept both suffixes.
+  This includes aliases in both package and local scopes.
 
 ```go
 // Bad.

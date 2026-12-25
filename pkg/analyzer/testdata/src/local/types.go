@@ -18,11 +18,11 @@ func localTypes() {
 		pointerError    = *requestError[int]
 		valueAlias      = codeError // want "the error type name `valueAlias` should conform to the `xxxError` format"
 		valueError      = codeError
-		listAlias       = listErrors // want "the error type name `listAlias` should conform to the `xxxError` format"
-		localListErrors = listErrors // want "the error type name `localListErrors` should conform to the `xxxError` format"
+		listAlias       = listErrors // want "the error type name `listAlias` should conform to the `xxxErrors` or `xxxError` format"
+		localListErrors = listErrors
 		localListError  = listErrors
-		pairAlias       = pairErrors // want "the error type name `pairAlias` should conform to the `xxxError` format"
-		localPairErrors = pairErrors // want "the error type name `localPairErrors` should conform to the `xxxError` format"
+		pairAlias       = pairErrors // want "the error type name `pairAlias` should conform to the `xxxErrors` or `xxxError` format"
+		localPairErrors = pairErrors
 		localPairError  = pairErrors
 		plainSlice      []error
 		plainDefinition listErrors

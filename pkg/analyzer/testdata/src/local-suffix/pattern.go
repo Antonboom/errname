@@ -17,11 +17,19 @@ type codeError string
 
 func (codeError) Error() string { return "" }
 
-func run(errRead error) (ErrResult error) { // want "the local error name `errRead` should conform to the `xxxErr` format" "the local error name `ErrResult` should conform to the `XxxErr` format"
-	var errWrite, writeErr error     // want "the local error name `errWrite` should conform to the `xxxErr` format"
-	const errCode codeError = "code" // want "the local error name `errCode` should conform to the `xxxErr` format"
+func (mountError codeError) wrap(inputError error) (resultErr error) { // want "the local error name `inputError` should match the pattern"
+	return inputError
+}
+
+func (mountError *codeError) validWrap(inputErr error) (resultErr error) {
+	return inputErr
+}
+
+func run(errRead error) (ErrResult error) { // want "the local error name `errRead` should match the pattern" "the local error name `ErrResult` should match the pattern"
+	var errWrite, writeErr error     // want "the local error name `errWrite` should match the pattern"
+	const errCode codeError = "code" // want "the local error name `errCode` should match the pattern"
 	const codeErr codeError = "code"
-	errParse := errors.New("parse") // want "the local error name `errParse` should conform to the `xxxErr` format"
+	errParse := errors.New("parse") // want "the local error name `errParse` should match the pattern `\\^\\.\\*Err\\$`"
 	parseErr := errors.New("parse")
 	_, _, _, _ = errWrite, writeErr, errParse, parseErr
 	return errRead
@@ -29,18 +37,19 @@ func run(errRead error) (ErrResult error) { // want "the local error name `errRe
 
 func validRun(readErr error) (ResultErr error) {
 	err := readErr
-	_ = err
+	errReadErr := err
+	_ = errReadErr
 	return readErr
 }
 
 func controlFlow(value any) {
-	for _, errLoop := range []error{} { // want "the local error name `errLoop` should conform to the `xxxErr` format"
+	for _, errLoop := range []error{} { // want "the local error name `errLoop` should match the pattern"
 		_ = errLoop
 	}
 	for _, loopErr := range []error{} {
 		_ = loopErr
 	}
-	switch errCase := value.(type) { // want "the local error name `errCase` should conform to the `xxxErr` format"
+	switch errCase := value.(type) { // want "the local error name `errCase` should match the pattern"
 	case error:
 		_ = errCase
 	case codeError:

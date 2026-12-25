@@ -1,57 +1,38 @@
 package analyzer
 
 import (
-	"fmt"
 	"go/ast"
 	"go/token"
 	"go/types"
+	"regexp"
 
 	"golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/passes/inspect"
 	"golang.org/x/tools/go/ast/inspector"
 )
 
-type localErrorsPattern string
-
-const (
-	suffix localErrorsPattern = "suffix"
-	prefix localErrorsPattern = "prefix"
-)
-
-func (p *localErrorsPattern) String() string { return string(*p) }
-
-func (p *localErrorsPattern) Set(value string) error {
-	switch pattern := localErrorsPattern(value); pattern {
-	case suffix, prefix:
-		*p = pattern
-		return nil
-	default:
-		return fmt.Errorf("unknown local error pattern %q, expected suffix or prefix", value)
-	}
-}
-
 // New returns new errname analyzer.
 func New() *analysis.Analyzer {
 	var includeLocalScopes bool
-	pattern := suffix
+	var pattern regexp.Regexp
 	a := &analysis.Analyzer{
 		Name: "errname",
 		Doc:  "Checks that sentinel errors are prefixed with the `Err` and error types are suffixed with the `Error`.",
 		Run: func(pass *analysis.Pass) (any, error) {
-			return checker{pass: pass, pattern: pattern}.run(includeLocalScopes)
+			return checker{pass: pass, pattern: &pattern}.run(includeLocalScopes)
 		},
 		Requires: []*analysis.Analyzer{inspect.Analyzer},
 	}
 	a.Flags.BoolVar(&includeLocalScopes, "include-local-scopes", false,
 		"also check local error variables, constants, and types")
-	a.Flags.Var(&pattern, "local-errors-pattern",
-		"local error names with -include-local-scopes (suffix for varErr, prefix for errVar)")
+	a.Flags.TextVar(&pattern, "local-errors-pattern", regexp.MustCompile(`^.*Err$`),
+		"regular expression for local error names with -include-local-scopes")
 	return a
 }
 
 type checker struct {
 	pass    *analysis.Pass
-	pattern localErrorsPattern
+	pattern *regexp.Regexp
 }
 
 func (ch checker) run(includeLocalScopes bool) (any, error) {
@@ -75,7 +56,7 @@ func (ch checker) run(includeLocalScopes bool) (any, error) {
 			ch.checkType(v)
 		case *ast.FuncDecl:
 			if includeLocalScopes {
-				ch.checkFieldLists(v.Recv, v.Type.Params, v.Type.Results)
+				ch.checkFieldLists(v.Type.Params, v.Type.Results)
 			}
 		case *ast.FuncLit:
 			if includeLocalScopes {
@@ -138,16 +119,18 @@ func (ch checker) checkValue(obj types.Object) bool {
 		return false
 	}
 
-	kind := "local"
-	pattern := ch.pattern
+	name := obj.Name()
 	if obj.Parent() == ch.pass.Pkg.Scope() {
-		kind = "sentinel"
-		pattern = prefix
+		if isValidErrorVarName(name) {
+			return false
+		}
+		reportAboutSentinelError(ch.pass, obj.Pos(), name)
+		return true
 	}
-	if pattern.isValid(obj.Name()) {
+	if isInitialism(name) || ch.pattern.MatchString(name) {
 		return false
 	}
-	reportAboutErrorValue(ch.pass, obj.Pos(), obj.Name(), kind, pattern)
+	ch.pass.Reportf(obj.Pos(), "the local error name `%s` should match the pattern `%s`", name, ch.pattern)
 	return true
 }
 
@@ -171,14 +154,15 @@ func (ch checker) checkType(spec *ast.TypeSpec) {
 	}
 
 	name := spec.Name.Name
-	_, array := underlying.(*types.Array)
-	_, slice := underlying.(*types.Slice)
-	if (array || slice) && (obj.Parent() == ch.pass.Pkg.Scope() || ch.pattern == suffix) {
+	switch underlying.(type) {
+	case *types.Array, *types.Slice:
 		if !isValidErrorArrayTypeName(name) {
 			reportAboutArrayErrorType(ch.pass, spec.Pos(), name)
 		}
-	} else if !isValidErrorTypeName(name) {
-		reportAboutErrorType(ch.pass, spec.Pos(), name)
+	default:
+		if !isValidErrorTypeName(name) {
+			reportAboutErrorType(ch.pass, spec.Pos(), name)
+		}
 	}
 }
 
@@ -204,18 +188,10 @@ func reportAboutArrayErrorType(pass *analysis.Pass, typePos token.Pos, typeName 
 	pass.Reportf(typePos, "the error type name `%s` should conform to the %s format", typeName, forms)
 }
 
-func reportAboutErrorValue(pass *analysis.Pass, pos token.Pos, varName, kind string, pattern localErrorsPattern) {
-	var form string
-	exported := token.IsExported(varName)
-	switch {
-	case pattern == suffix && exported:
-		form = "XxxErr"
-	case pattern == suffix:
-		form = "xxxErr"
-	case exported:
+func reportAboutSentinelError(pass *analysis.Pass, pos token.Pos, varName string) {
+	form := "errXxx"
+	if token.IsExported(varName) {
 		form = "ErrXxx"
-	default:
-		form = "errXxx"
 	}
-	pass.Reportf(pos, "the %s error name `%s` should conform to the `%s` format", kind, varName, form)
+	pass.Reportf(pos, "the sentinel error name `%s` should conform to the `%s` format", varName, form)
 }

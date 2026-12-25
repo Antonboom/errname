@@ -37,9 +37,10 @@ func TestLocalErrorsPattern(t *testing.T) {
 		locals  bool
 		pkgs    []string
 	}{
-		{"varErr", "suffix", true, []string{localSuffix, multiName}},
-		{"errVar", "prefix", true, []string{"local", multiName}},
-		{"packageOnly", "prefix", false, []string{"regular", multiName}},
+		{"suffix", "^.*Err$", true, []string{localSuffix, multiName}},
+		{"prefix", "^[eE]rr.*$", true, []string{"local", multiName}},
+		{"custom", "^.*Err(or)?$", true, []string{"local-pattern"}},
+		{"packageOnly", "^err.*$", false, []string{"regular", multiName}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			a := New()
@@ -58,7 +59,7 @@ func TestLocalErrorsPattern(t *testing.T) {
 
 func TestInvalidLocalErrorsPattern(t *testing.T) {
 	a := New()
-	if err := a.Flags.Set("local-errors-pattern", "other"); err == nil {
-		t.Fatal("expected an error for an unknown pattern")
+	if err := a.Flags.Set("local-errors-pattern", "["); err == nil {
+		t.Fatal("expected an error for an invalid regular expression")
 	}
 }

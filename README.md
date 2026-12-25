@@ -196,110 +196,109 @@ func (ve ValidationErrors) Error() string { /*...*/ }
 <details>
   <summary>Golang source code</summary>
 
-```go
-$ errname ./src/...
-go/src/runtime/error.go:72:6: the error type name `errorString` should conform to the `xxxError` format
-go/src/runtime/error.go:80:6: the error type name `errorAddressString` should conform to the `xxxError` format
-go/src/runtime/panic.go:180:5: the sentinel error name `shiftError` should conform to the `errXxx` format
-go/src/runtime/panic.go:187:5: the sentinel error name `divideError` should conform to the `errXxx` format
-go/src/runtime/panic.go:194:5: the sentinel error name `overflowError` should conform to the `errXxx` format
-go/src/runtime/panic.go:201:5: the sentinel error name `floatError` should conform to the `errXxx` format
-go/src/runtime/panic.go:208:5: the sentinel error name `memoryError` should conform to the `errXxx` format
-go/src/errors/errors.go:63:6: the error type name `errorString` should conform to the `xxxError` format
-go/src/math/bits/bits_errors.go:12:5: the sentinel error name `overflowError` should conform to the `errXxx` format
-go/src/math/bits/bits_errors.go:15:5: the sentinel error name `divideError` should conform to the `errXxx` format
-go/src/syscall/syscall_unix.go:114:6: the error type name `Errno` should conform to the `XxxError` format
-go/src/time/format.go:394:5: the sentinel error name `atoiError` should conform to the `errXxx` format
-go/src/time/zoneinfo_read.go:110:5: the sentinel error name `badData` should conform to the `errXxx` format
-go/src/io/fs/walk.go:15:5: the sentinel error name `SkipDir` should conform to the `ErrXxx` format
-go/src/fmt/scan.go:465:5: the sentinel error name `complexError` should conform to the `errXxx` format
-go/src/fmt/scan.go:466:5: the sentinel error name `boolError` should conform to the `errXxx` format
-go/src/archive/tar/common.go:39:6: the error type name `headerError` should conform to the `xxxError` format
-go/src/context/context.go:157:5: the sentinel error name `Canceled` should conform to the `ErrXxx` format
-go/src/context/context.go:161:5: the sentinel error name `DeadlineExceeded` should conform to the `ErrXxx` format
-go/src/math/big/float.go:77:6: the error type name `ErrNaN` should conform to the `XxxError` format
-go/src/crypto/x509/internal/macos/security.go:39:6: the error type name `OSStatus` should conform to the `XxxError` format
-go/src/net/cgo_unix.go:34:6: the error type name `addrinfoErrno` should conform to the `xxxError` format
-go/src/crypto/x509/x509.go:875:6: the error type name `UnhandledCriticalExtension` should conform to the `XxxError` format
-go/src/crypto/x509/pem_decrypt.go:110:5: the sentinel error name `IncorrectPasswordError` should conform to the `ErrXxx` format
-go/src/crypto/x509/root.go:18:2: the sentinel error name `systemRootsErr` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:18:2: the sentinel error name `alertCloseNotify` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:19:2: the sentinel error name `alertUnexpectedMessage` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:20:2: the sentinel error name `alertBadRecordMAC` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:21:2: the sentinel error name `alertDecryptionFailed` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:22:2: the sentinel error name `alertRecordOverflow` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:23:2: the sentinel error name `alertDecompressionFailure` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:24:2: the sentinel error name `alertHandshakeFailure` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:25:2: the sentinel error name `alertBadCertificate` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:26:2: the sentinel error name `alertUnsupportedCertificate` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:27:2: the sentinel error name `alertCertificateRevoked` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:28:2: the sentinel error name `alertCertificateExpired` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:29:2: the sentinel error name `alertCertificateUnknown` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:30:2: the sentinel error name `alertIllegalParameter` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:31:2: the sentinel error name `alertUnknownCA` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:32:2: the sentinel error name `alertAccessDenied` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:33:2: the sentinel error name `alertDecodeError` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:34:2: the sentinel error name `alertDecryptError` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:35:2: the sentinel error name `alertExportRestriction` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:36:2: the sentinel error name `alertProtocolVersion` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:37:2: the sentinel error name `alertInsufficientSecurity` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:38:2: the sentinel error name `alertInternalError` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:39:2: the sentinel error name `alertInappropriateFallback` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:40:2: the sentinel error name `alertUserCanceled` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:41:2: the sentinel error name `alertNoRenegotiation` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:42:2: the sentinel error name `alertMissingExtension` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:43:2: the sentinel error name `alertUnsupportedExtension` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:44:2: the sentinel error name `alertCertificateUnobtainable` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:45:2: the sentinel error name `alertUnrecognizedName` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:46:2: the sentinel error name `alertBadCertificateStatusResponse` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:47:2: the sentinel error name `alertBadCertificateHashValue` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:48:2: the sentinel error name `alertUnknownPSKIdentity` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:49:2: the sentinel error name `alertCertificateRequired` should conform to the `errXxx` format
-go/src/crypto/tls/alert.go:50:2: the sentinel error name `alertNoApplicationProtocol` should conform to the `errXxx` format
-go/src/path/filepath/path.go:337:5: the sentinel error name `SkipDir` should conform to the `ErrXxx` format
-go/src/net/http/h2_bundle.go:1016:5: the sentinel error name `http2errReadEmpty` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:1212:2: the sentinel error name `http2errMixPseudoHeaderTypes` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:1213:2: the sentinel error name `http2errPseudoAfterRegular` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:1712:5: the sentinel error name `http2ErrFrameTooLarge` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:1866:2: the sentinel error name `http2errStreamID` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:1867:2: the sentinel error name `http2errDepStreamID` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:1868:2: the sentinel error name `http2errPadLength` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:1869:2: the sentinel error name `http2errPadBytes` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:3400:5: the sentinel error name `http2errTimeout` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:3519:5: the sentinel error name `http2errClosedPipeWrite` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:3629:2: the sentinel error name `http2errClientDisconnected` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:3630:2: the sentinel error name `http2errClosedBody` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:3631:2: the sentinel error name `http2errHandlerComplete` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:3632:2: the sentinel error name `http2errStreamClosed` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:4526:5: the sentinel error name `http2errPrefaceTimeout` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:4746:5: the sentinel error name `http2errHandlerPanicked` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:6287:2: the sentinel error name `http2ErrRecursivePush` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:6288:2: the sentinel error name `http2ErrPushLimitReached` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:6930:5: the sentinel error name `http2ErrNoCachedConn` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:7016:2: the sentinel error name `http2errClientConnClosed` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:7017:2: the sentinel error name `http2errClientConnUnusable` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:7018:2: the sentinel error name `http2errClientConnGotGoAway` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:7471:5: the sentinel error name `http2errRequestCanceled` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:7803:2: the sentinel error name `http2errStopReqBodyWrite` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:7806:2: the sentinel error name `http2errStopReqBodyWriteAndCancel` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:7808:2: the sentinel error name `http2errReqBodyTooLong` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:8667:5: the sentinel error name `http2errClosedResponseBody` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:9021:2: the sentinel error name `http2errResponseHeaderListSize` should conform to the `errXxx` format
-go/src/net/http/h2_bundle.go:9022:2: the sentinel error name `http2errRequestHeaderListSize` should conform to the `errXxx` format
-go/src/go/scanner/errors.go:37:6: the error type name `ErrorList` should conform to the `XxxError` format
-go/src/html/template/template.go:34:5: the sentinel error name `escapeOK` should conform to the `errXxx` format
-go/src/image/png/reader.go:128:5: the sentinel error name `chunkOrderError` should conform to the `errXxx` format
+```text
+$ errname -include-local-scopes ./src/...
+go/src/archive/zip/reader_test.go:1312:6: the local error name `errRepeat` should match the pattern `^.*\p{Ll}Err$` (check the config)
 go/src/bufio/scan_test.go:308:5: the sentinel error name `testError` should conform to the `errXxx` format
-go/src/crypto/tls/handshake_client_test.go:1993:5: the sentinel error name `brokenConnErr` should conform to the `errXxx` format
-go/src/database/sql/sql_test.go:4281:5: the sentinel error name `pingError` should conform to the `errXxx` format
-go/src/errors/wrap_test.go:216:6: the error type name `errorT` should conform to the `xxxError` format
-go/src/errors/wrap_test.go:229:6: the error type name `errorUncomparable` should conform to the `xxxError` format
-go/src/fmt/errors_test.go:75:6: the error type name `errString` should conform to the `xxxError` format
-go/src/html/template/exec_test.go:233:5: the sentinel error name `myError` should conform to the `errXxx` format
-go/src/html/template/exec_test.go:1313:5: the sentinel error name `alwaysError` should conform to the `errXxx` format
-go/src/net/http/transport_test.go:6280:5: the sentinel error name `timeoutProtoErr` should conform to the `errXxx` format
-go/src/text/template/exec_test.go:229:5: the sentinel error name `myError` should conform to the `errXxx` format
-go/src/text/template/exec_test.go:1305:5: the sentinel error name `alwaysError` should conform to the `errXxx` format
+go/src/context/context.go:168:5: the sentinel error name `Canceled` should conform to the `ErrXxx` format
+go/src/context/context.go:172:5: the sentinel error name `DeadlineExceeded` should conform to the `ErrXxx` format
+go/src/context/x_test.go:584:3: the local error name `parentCause` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/context/x_test.go:585:3: the local error name `childCause` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/context/x_test.go:586:3: the local error name `tooSlow` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/context/x_test.go:587:3: the local error name `finishedEarly` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/crypto/internal/fips140/hmac/hmac.go:133:6: the error type name `errCloneUnsupported` should conform to the `xxxError` format
+go/src/crypto/internal/sysrand/rand.go:60:5: the sentinel error name `urandomErr` should conform to the `errXxx` format
+go/src/crypto/mldsa/mldsa_wycheproof_test.go:147:6: the local error name `errMsg` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/crypto/mldsa/mldsa_wycheproof_test.go:147:14: the local error name `errMu` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/crypto/tls/alert.go:30:2: the sentinel error name `alertCloseNotify` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:31:2: the sentinel error name `alertUnexpectedMessage` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:32:2: the sentinel error name `alertBadRecordMAC` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:33:2: the sentinel error name `alertDecryptionFailed` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:34:2: the sentinel error name `alertRecordOverflow` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:35:2: the sentinel error name `alertDecompressionFailure` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:36:2: the sentinel error name `alertHandshakeFailure` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:37:2: the sentinel error name `alertBadCertificate` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:38:2: the sentinel error name `alertUnsupportedCertificate` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:39:2: the sentinel error name `alertCertificateRevoked` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:40:2: the sentinel error name `alertCertificateExpired` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:41:2: the sentinel error name `alertCertificateUnknown` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:42:2: the sentinel error name `alertIllegalParameter` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:43:2: the sentinel error name `alertUnknownCA` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:44:2: the sentinel error name `alertAccessDenied` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:45:2: the sentinel error name `alertDecodeError` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:46:2: the sentinel error name `alertDecryptError` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:47:2: the sentinel error name `alertExportRestriction` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:48:2: the sentinel error name `alertProtocolVersion` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:49:2: the sentinel error name `alertInsufficientSecurity` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:50:2: the sentinel error name `alertInternalError` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:51:2: the sentinel error name `alertInappropriateFallback` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:52:2: the sentinel error name `alertUserCanceled` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:53:2: the sentinel error name `alertNoRenegotiation` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:54:2: the sentinel error name `alertMissingExtension` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:55:2: the sentinel error name `alertUnsupportedExtension` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:56:2: the sentinel error name `alertCertificateUnobtainable` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:57:2: the sentinel error name `alertUnrecognizedName` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:58:2: the sentinel error name `alertBadCertificateStatusResponse` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:59:2: the sentinel error name `alertBadCertificateHashValue` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:60:2: the sentinel error name `alertUnknownPSKIdentity` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:61:2: the sentinel error name `alertCertificateRequired` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:62:2: the sentinel error name `alertNoApplicationProtocol` should conform to the `errXxx` format
+go/src/crypto/tls/alert.go:63:2: the sentinel error name `alertECHRequired` should conform to the `errXxx` format
+go/src/crypto/tls/ech.go:45:6: the error type name `echConfigErr` should conform to the `xxxError` format
+go/src/crypto/tls/handshake_client_test.go:2110:5: the sentinel error name `brokenConnErr` should conform to the `errXxx` format
+go/src/crypto/tls/handshake_server.go:994:14: the local error name `errCertificateInvalid` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/crypto/tls/policy_test.go:376:29: the local error name `p256Err` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/crypto/tls/policy_test.go:376:38: the local error name `p384Err` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/crypto/tls/quic_test.go:457:2: the local error name `getECHKeysError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/crypto/tls/tls.go:363:2: the local error name `pkcs8Err` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/crypto/tls/tls_test.go:697:6: the local error name `errConnClosed` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/crypto/x509/internal/macos/security.go:32:6: the error type name `OSStatus` should conform to the `XxxError` format
+go/src/crypto/x509/pem_decrypt.go:110:5: the sentinel error name `IncorrectPasswordError` should conform to the `ErrXxx` format
+go/src/crypto/x509/root.go:31:2: the sentinel error name `systemRootsErr` should conform to the `errXxx` format
+go/src/crypto/x509/x509.go:1151:6: the error type name `UnhandledCriticalExtension` should conform to the `XxxError` format
+go/src/crypto/x509/x509limbo_test.go:325:61: the local error name `actualResult` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/database/sql/sql_test.go:2647:2: the local error name `errOffline` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/encoding/binary/binary_test.go:552:7: the local error name `errWant` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/encoding/csv/reader.go:304:6: the local error name `errRead` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/encoding/json/internal/jsonwire/decode_test.go:106:6: the local error name `errPrev` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/encoding/json/jsontext/fuzz_test.go:148:6: the local error name `errVal` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/encoding/json/jsontext/fuzz_test.go:149:6: the local error name `errEOF` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/encoding/json/v2/arshal_any.go:190:6: the local error name `errUnmarshal` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/encoding/json/v2/arshal_default.go:1120:3: the local error name `errInit` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/encoding/xml/xml_test.go:1150:6: the local error name `attrError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/errors/errors.go:69:6: the error type name `errorString` should conform to the `xxxError` format
+go/src/errors/example_test.go:149:7: the local error name `pathError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/errors/wrap_test.go:77:5: the sentinel error name `poserPathErr` should conform to the `errXxx` format
+go/src/errors/wrap_test.go:96:6: the local error name `errT` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/errors/wrap_test.go:97:6: the local error name `errP` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/errors/wrap_test.go:100:5: the local error name `errF` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/errors/wrap_test.go:410:6: the error type name `errorT` should conform to the `xxxError` format
+go/src/errors/wrap_test.go:422:6: the error type name `multiErr` should conform to the `xxxErrors` or `xxxError` format
+go/src/errors/wrap_test.go:427:6: the error type name `errorUncomparable` should conform to the `xxxError` format
+go/src/fmt/errors.go:83:6: the error type name `wrapErrors` should conform to the `xxxError` format
+go/src/fmt/errors_test.go:114:6: the error type name `errString` should conform to the `xxxError` format
+go/src/go/build/build.go:864:6: the local error name `badGoError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/go/scanner/errors.go:37:6: the error type name `ErrorList` should conform to the `XxxErrors` or `XxxError` format
+go/src/log/slog/multi_handler_test.go:96:3: the local error name `errFail` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/net/http/client_test.go:275:5: the local error name `urlError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/net/http/internal/http2/transport.go:2880:6: the local error name `pingError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/net/http/internal/http2/transport_test.go:4031:2: the local error name `bodyReadError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/net/http/transport_test.go:2015:6: the local error name `errDial` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/net/http/transport_test.go:5944:2: the local error name `errValue` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/net/rpc/server_test.go:412:6: the local error name `serverError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/net/tcpconn_keepalive_test.go:21:3: the local error name `errHook` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/os/exec/exec_test.go:1508:3: the local error name `errArbitrary` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/os/os_test.go:4041:2: the local error name `errFoo` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/os/removeall_at.go:156:2: the local error name `unlinkError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/os/root_unix.go:277:44: the local error name `origError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/runtime/crash_test.go:51:5: the local error name `coreErrBefore` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/runtime/crash_test.go:58:5: the local error name `coreErrAfter` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/strconv/strconv_test.go:132:5: the local error name `errInt` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/strconv/strconv_test.go:133:5: the local error name `errBool` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/strconv/strconv_test.go:134:5: the local error name `errFloat` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/strconv/strconv_test.go:135:5: the local error name `errInt64` should match the pattern `^.*\p{Ll}Err$` (check the config)
+go/src/strconv/strconv_test.go:136:5: the local error name `errUint64` should match the pattern `^.*\p{Ll}Err$` (check the config)
+...
 ```
 
 </details>
@@ -309,11 +308,46 @@ go/src/text/template/exec_test.go:1305:5: the sentinel error name `alwaysError` 
 
 ```text
 $ errname -include-local-scopes ./...
-kubernetes/pkg/volume/util/types/types.go:105:6: the local error name `failedPreconditionError` should match the pattern `^.*\p{Ll}Err$` (check the config)
-kubernetes/pkg/kubelet/eviction/helpers.go:761:12: the local error name `p1Err` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/cmd/kubeadm/app/apis/kubeadm/validation/validation.go:78:9: the local error name `certError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/cmd/kubeadm/app/constants/constants_test.go:153:19: the local error name `actualWarning` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/cmd/kubeadm/app/constants/constants_test.go:153:34: the local error name `actualError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/cmd/kubeadm/app/discovery/file/file.go:93:6: the local error name `lastError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/cmd/kubeadm/app/phases/upgrade/policy.go:109:4: the local error name `tooLargeKubeadmSkew` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/apis/core/validation/validation.go:7234:4: the local error name `duplicatedError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/certificates/clustertrustbundlepublisher/publisher.go:356:6: the local error name `deletionError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/daemon/daemon_controller_test.go:397:187: the local error name `expectedError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/daemon/daemon_controller_test.go:3561:2: the local error name `getError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/daemon/daemon_controller_test.go:3562:2: the local error name `updateError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/garbagecollector/garbagecollector_test.go:968:2: the local error name `appsV1Error` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/podautoscaler/horizontal.go:391:6: the local error name `invalidMetricError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/resourcequota/resource_quota_controller_test.go:1048:2: the local error name `coreV1Error` should match the pattern `^.*\p{Ll}Err$` (check the config)
 kubernetes/pkg/controller/storageversionmigrator/storageversionmigrator.go:239:30: the local error name `errMonitor` should match the pattern `^.*\p{Ll}Err$` (check the config)
 kubernetes/pkg/controller/storageversionmigrator/storageversionmigrator.go:317:6: the local error name `errPatch` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/storageversionmigrator/storageversionmigrator.go:345:4: the local error name `errStatus` should match the pattern `^.*\p{Ll}Err$` (check the config)
 kubernetes/pkg/controller/storageversionmigrator/storageversionmigrator.go:353:23: the local error name `k8sError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/volume/attachdetach/cache/actual_state_of_world_test.go:123:24: the local error name `add2Err` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/volume/attachdetach/cache/actual_state_of_world_test.go:258:24: the local error name `add1Err` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/volume/persistentvolume/framework_test.go:719:7: the local error name `testError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/volume/persistentvolume/provision_test.go:686:2: the local error name `retVal` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controlplane/controller/defaultservicecidr/default_servicecidr_controller.go:242:9: the local error name `errApply` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/credentialprovider/plugin/plugin.go:495:23: the local error name `errCache` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubeapiserver/authenticator/config.go:271:8: the local error name `oidcCAError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/cm/dra/manager_test.go:238:240: the local error name `watchResourcesError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/eviction/eviction_manager.go:287:4: the local error name `splitDiskError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/eviction/helpers.go:761:12: the local error name `p1Err` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/eviction/helpers.go:762:12: the local error name `p2Err` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/images/image_manager.go:391:63: the local error name `errRes` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/images/image_manager_test.go:1350:3: the local error name `testInput` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/kubelet_node_status_test.go:1392:2: the local error name `alreadyExists` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/kubelet_test.go:2150:2: the local error name `testErrorReason` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/kuberuntime/kuberuntime_container_test.go:1082:21: the local error name `errCreate` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/kuberuntime/kuberuntime_manager.go:1017:6: the local error name `errResize` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/kuberuntime/kuberuntime_manager_test.go:4096:2: the local error name `errTest` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/pluginmanager/pluginwatcher/plugin_watcher_others_test.go:32:14: the local error name `errExpected` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/stats/cadvisor_stats_provider.go:289:132: the local error name `errCall` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/stats/cri_stats_provider.go:505:127: the local error name `errRet` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/volumemanager/reconciler/reconciler_common.go:207:99: the local error name `podExistError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/volumemanager/volume_manager_fake.go:41:93: the local error name `unmountError` should match the pattern `^.*\p{Ll}Err$` (check the config)
 ...
 ```
 
@@ -322,9 +356,27 @@ kubernetes/pkg/controller/storageversionmigrator/storageversionmigrator.go:353:2
 <details>
   <summary>Traefik</summary>
 
-```go
-$ errname./...
-# no issues
+```text
+$ errname -include-local-scopes ./...
+traefik/cmd/healthcheck/healthcheck.go:29:9: the local error name `errPing` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/cmd/traefik/traefik.go:150:11: the local error name `errHealthCheck` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/integration/access_log_test.go:717:9: the local error name `errStat` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/integration/acme_test.go:118:9: the local error name `errGet` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/integration/acme_test.go:483:6: the local error name `errGet` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/integration/integration_test.go:88:13: the local error name `errRead` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/integration/integration_test.go:101:3: the local error name `errRemove` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/integration/integration_test.go:372:12: the local error name `errR` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/pkg/middlewares/auth/forward.go:209:8: the local error name `readError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/pkg/muxer/tcp/matcher_v2.go:166:8: the local error name `errBraces` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/pkg/provider/acme/provider.go:313:8: the local error name `errR` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/pkg/provider/docker/config_test.go:4103:26: the local error name `actualError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/pkg/provider/kubernetes/crd/kubernetes_http.go:97:5: the local error name `errBuild` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/pkg/provider/kv/kv.go:111:20: the local error name `errC` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/pkg/proxy/fast/connpool.go:146:8: the local error name `errT` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/pkg/server/middleware/middlewares.go:120:2: the local error name `badConf` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/pkg/server/router/tcp/manager.go:346:4: the local error name `asciiError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/pkg/tcp/proxy.go:80:2: the local error name `errClose` should match the pattern `^.*\p{Ll}Err$` (check the config)
+traefik/pkg/types/tls.go:37:9: the local error name `errCA` should match the pattern `^.*\p{Ll}Err$` (check the config)
 ```
 
 </details>
@@ -332,21 +384,34 @@ $ errname./...
 <details>
   <summary>Terraform</summary>
 
-```go
-$ errname./...
-terraform/internal/getmodules/file_detector.go:59:6: the error type name `MaybeRelativePathErr` should conform to the `XxxError` format
-terraform/internal/getproviders/errors.go:13:6: the error type name `ErrHostNoProviders` should conform to the `XxxError` format
-terraform/internal/getproviders/errors.go:39:6: the error type name `ErrHostUnreachable` should conform to the `XxxError` format
-terraform/internal/getproviders/errors.go:57:6: the error type name `ErrUnauthorized` should conform to the `XxxError` format
-terraform/internal/getproviders/errors.go:80:6: the error type name `ErrProviderNotFound` should conform to the `XxxError` format
-terraform/internal/getproviders/errors.go:104:6: the error type name `ErrRegistryProviderNotKnown` should conform to the `XxxError` format
-terraform/internal/getproviders/errors.go:123:6: the error type name `ErrPlatformNotSupported` should conform to the `XxxError` format
-terraform/internal/getproviders/errors.go:159:6: the error type name `ErrProtocolNotSupported` should conform to the `XxxError` format
-terraform/internal/getproviders/errors.go:181:6: the error type name `ErrQueryFailed` should conform to the `XxxError` format
-terraform/internal/getproviders/errors.go:219:6: the error type name `ErrRequestCanceled` should conform to the `XxxError` format
-terraform/internal/registry/errors.go:10:6: the error type name `errModuleNotFound` should conform to the `xxxError` format
-terraform/internal/backend/remote-state/consul/client.go:36:5: the sentinel error name `lostLockErr` should conform to the `errXxx` format
-terraform/internal/command/cliconfig/credentials.go:408:6: the error type name `ErrUnwritableHostCredentials` should conform to the `XxxError` format
+```text
+$ errname -include-local-scopes ./...
+terraform/internal/addrs/checkable.go:97:13: the local error name `parseDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/addrs/move_endpoint_module_test.go:256:17: the local error name `hclDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/addrs/parse_ref_test.go:134:15: the local error name `travDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/addrs/partial_expanded_test.go:375:15: the local error name `traversalDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/backend/local/backend_local.go:148:22: the local error name `configDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/backend/local/backend_local.go:492:7: the local error name `valDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/backend/local/backend_local.go:526:9: the local error name `valueDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/backend/remote/backend_context.go:258:7: the local error name `exprDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/backend/remote/backend_context.go:261:8: the local error name `moreDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/backend/testing.go:41:7: the local error name `decDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/cloud/backend.go:828:12: the local error name `errFromTagCheck` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/cloud/test.go:142:6: the local error name `parserError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/cloudplugin/cloudplugin1/grpc_client_test.go:21:123: the local error name `executeError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/command/arguments/extended.go:111:14: the local error name `syntaxDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/command/init.go:612:11: the local error name `errorTy` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/command/init.go:1026:7: the local error name `schemaDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/command/providers.go:112:8: the local error name `reqDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/command/show.go:199:8: the local error name `unLocal` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/command/show.go:200:8: the local error name `unState` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/command/show.go:201:8: the local error name `unMisc` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/command/views/hook_json_test.go:223:2: the local error name `provisionError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/command/views/hook_json_test.go:227:2: the local error name `applyError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/configs/compat_shim.go:68:13: the local error name `tDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/configs/config.go:380:14: the local error name `childDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+terraform/internal/configs/config.go:398:13: the local error name `runDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
+...
 ```
 
 </details>

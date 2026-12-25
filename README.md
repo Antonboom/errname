@@ -61,7 +61,7 @@ var errTagValueSpace = errors.New("suspicious space in struct tag value")
 ```
 
 Also, this can be found in some articles about errors in Go, for
-example, [here](https://travix.io/errors-derived-from-constants-in-go-fda6748b4072):
+example, [here](https://medium.com/travix-engineers-blog/errors-derived-from-constants-in-go-fda6748b4072):
 > At first sight you’d think the naming is a bit weird, but that is because of conventions: types are suffixed with
 > “Error”, while constants are prefixed with “Err”. So we’re just following the conventions here.
 

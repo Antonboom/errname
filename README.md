@@ -305,6 +305,21 @@ go/src/text/template/exec_test.go:1305:5: the sentinel error name `alwaysError` 
 </details>
 
 <details>
+  <summary>Kubernetes</summary>
+
+```text
+$ errname -include-local-scopes ./...
+kubernetes/pkg/volume/util/types/types.go:105:6: the local error name `failedPreconditionError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/kubelet/eviction/helpers.go:761:12: the local error name `p1Err` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/storageversionmigrator/storageversionmigrator.go:239:30: the local error name `errMonitor` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/storageversionmigrator/storageversionmigrator.go:317:6: the local error name `errPatch` should match the pattern `^.*\p{Ll}Err$` (check the config)
+kubernetes/pkg/controller/storageversionmigrator/storageversionmigrator.go:353:23: the local error name `k8sError` should match the pattern `^.*\p{Ll}Err$` (check the config)
+...
+```
+
+</details>
+
+<details>
   <summary>Traefik</summary>
 
 ```go

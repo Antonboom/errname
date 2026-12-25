@@ -45,7 +45,7 @@ func New() *analysis.Analyzer {
 	a.Flags.BoolVar(&includeLocalScopes, "include-local-scopes", false,
 		"also check local error variables, constants, and types")
 	a.Flags.Var(&pattern, "local-errors-pattern",
-		"local error names with -include-local-scopes (suffix for errVar, prefix for varErr)")
+		"local error names with -include-local-scopes (suffix for varErr, prefix for errVar)")
 	return a
 }
 
@@ -142,7 +142,7 @@ func (ch checker) checkValue(obj types.Object) bool {
 	pattern := ch.pattern
 	if obj.Parent() == ch.pass.Pkg.Scope() {
 		kind = "sentinel"
-		pattern = suffix
+		pattern = prefix
 	}
 	if pattern.isValid(obj.Name()) {
 		return false
@@ -208,9 +208,9 @@ func reportAboutErrorValue(pass *analysis.Pass, pos token.Pos, varName, kind str
 	var form string
 	exported := token.IsExported(varName)
 	switch {
-	case pattern == prefix && exported:
+	case pattern == suffix && exported:
 		form = "XxxErr"
-	case pattern == prefix:
+	case pattern == suffix:
 		form = "xxxErr"
 	case exported:
 		form = "ErrXxx"

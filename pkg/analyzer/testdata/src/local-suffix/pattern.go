@@ -1,4 +1,4 @@
-package localprefix
+package localsuffix
 
 import "errors"
 
@@ -55,9 +55,11 @@ func controlFlow(value any) {
 }
 
 func localTypes() {
-	type localListErrors = listErrors // want "the error type name `localListErrors` should conform to the `xxxError` format"
+	type localList = listErrors // want "the error type name `localList` should conform to the `xxxErrors` or `xxxError` format"
+	type localListErrors = listErrors
 	type localListError = listErrors
-	type LocalPairErrors = pairErrors // want "the error type name `LocalPairErrors` should conform to the `XxxError` format"
+	type LocalPair = pairErrors // want "the error type name `LocalPair` should conform to the `XxxErrors` or `XxxError` format"
+	type LocalPairErrors = pairErrors
 	type LocalPairError = pairErrors
 	type parseErr struct{ error } // want "the error type name `parseErr` should conform to the `xxxError` format"
 	type parseError struct{ error }

@@ -552,7 +552,7 @@ func Test_isValidErrorVarName_validVars(t *testing.T) {
 		"errÉchec",
 		"ErrОшибка",
 	} {
-		if !suffix.isValid(tt) {
+		if !prefix.isValid(tt) {
 			t.Errorf("%q must be valid error var name", tt)
 		}
 	}
@@ -593,7 +593,7 @@ func Test_isValidErrorVarName_invalidVars(t *testing.T) {
 		"échecErr",
 		"ErrОшибкаErr",
 	} {
-		if suffix.isValid(tt) {
+		if prefix.isValid(tt) {
 			t.Errorf("%q must be invalid error var name", tt)
 		}
 	}
@@ -601,14 +601,14 @@ func Test_isValidErrorVarName_invalidVars(t *testing.T) {
 
 func TestVarErrPattern(t *testing.T) {
 	for _, name := range []string{"eof", "HTTP", "readErr", "ReadErr", "parseHTTPErrorErr", "échecErr", "ОшибкаErr"} {
-		if !prefix.isValid(name) {
+		if !suffix.isValid(name) {
 			t.Errorf("%q must be valid", name)
 		}
 	}
 	for _, name := range []string{
 		"errRead", "ErrRead", "readError", "readErrAgain", "readErrErr", "errReadErr", "ErrОшибкаErr",
 	} {
-		if prefix.isValid(name) {
+		if suffix.isValid(name) {
 			t.Errorf("%q must be invalid", name)
 		}
 	}

@@ -27,7 +27,7 @@ $ errname -include-local-scopes -local-errors-pattern=prefix ./...
 ```go
 func run() error {
     type parseErr struct{ error }   // use parseError
-    _, validationError := validate() // use err or errValidation
+    _, validationError := validate() // use err or validationErr
     return validationError
 }
 ```
@@ -36,8 +36,8 @@ Use `-local-errors-pattern` to choose how to name local error variables and cons
 
 | Pattern | Accepted names | Reported name |
 |---|---|---|
-| `suffix` (default) | `err`, `errValidation`, `ErrValidation` | `validationErr` |
-| `prefix` | `err`, `validationErr`, `ValidationErr` | `errValidation` |
+| `suffix` (default) | `err`, `validationErr`, `ValidationErr` | `errValidation` |
+| `prefix` | `err`, `errValidation`, `ErrValidation` | `validationErr` |
 
 The pattern takes effect only with `-include-local-scopes`. Package-level sentinel errors
 always use the `Err` or `err` prefix.

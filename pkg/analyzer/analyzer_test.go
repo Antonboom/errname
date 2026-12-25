@@ -6,7 +6,10 @@ import (
 	"golang.org/x/tools/go/analysis/analysistest"
 )
 
-const multiName = "multi-name"
+const (
+	multiName   = "multi-name"
+	localSuffix = "local-suffix"
+)
 
 func TestErrName(t *testing.T) {
 	pkgs := []string{
@@ -24,7 +27,7 @@ func TestIncludeLocalScopes(t *testing.T) {
 	if err := a.Flags.Set("include-local-scopes", "true"); err != nil {
 		t.Fatal(err)
 	}
-	analysistest.Run(t, analysistest.TestData(), a, "local", multiName)
+	analysistest.Run(t, analysistest.TestData(), a, localSuffix, multiName)
 }
 
 func TestLocalErrorsPattern(t *testing.T) {
@@ -34,8 +37,8 @@ func TestLocalErrorsPattern(t *testing.T) {
 		locals  bool
 		pkgs    []string
 	}{
-		{"errVar", "suffix", true, []string{"local", multiName}},
-		{"varErr", "prefix", true, []string{"local-prefix", multiName}},
+		{"varErr", "suffix", true, []string{localSuffix, multiName}},
+		{"errVar", "prefix", true, []string{"local", multiName}},
 		{"packageOnly", "prefix", false, []string{"regular", multiName}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

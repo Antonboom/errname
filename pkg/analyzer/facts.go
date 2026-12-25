@@ -40,7 +40,7 @@ func (p localErrorsPattern) isValid(s string) bool {
 	}
 
 	words := split(s)
-	if p == prefix {
+	if p == suffix {
 		return slices.Index(words, "err") == len(words)-1
 	}
 	return words[0] == "err" && !slices.Contains(words[1:], "err")

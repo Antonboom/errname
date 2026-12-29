@@ -19,7 +19,11 @@ func New() *analysis.Analyzer {
 		Name: "errname",
 		Doc:  "Checks that sentinel errors are prefixed with the `Err` and error types are suffixed with the `Error`.",
 		Run: func(pass *analysis.Pass) (any, error) {
-			return checker{pass: pass, pattern: &pattern}.run(includeLocalErrors)
+			return checker{
+				pass:               pass,
+				includeLocalErrors: includeLocalErrors,
+				pattern:            &pattern,
+			}.run()
 		},
 		Requires: []*analysis.Analyzer{inspect.Analyzer},
 	}
@@ -31,11 +35,12 @@ func New() *analysis.Analyzer {
 }
 
 type checker struct {
-	pass    *analysis.Pass
-	pattern *regexp.Regexp
+	pass               *analysis.Pass
+	includeLocalErrors bool
+	pattern            *regexp.Regexp
 }
 
-func (ch checker) run(includeLocalErrors bool) (any, error) {
+func (ch checker) run() (any, error) {
 	insp := ch.pass.ResultOf[inspect.Analyzer].(*inspector.Inspector)
 
 	insp.Root().Inspect([]ast.Node{
@@ -55,11 +60,11 @@ func (ch checker) run(includeLocalErrors bool) (any, error) {
 		case *ast.TypeSpec:
 			ch.checkType(v)
 		case *ast.FuncDecl:
-			if includeLocalErrors {
+			if ch.includeLocalErrors {
 				ch.checkFieldLists(v.Type.Params, v.Type.Results)
 			}
 		case *ast.FuncLit:
-			if includeLocalErrors {
+			if ch.includeLocalErrors {
 				ch.checkFieldLists(v.Type.Params, v.Type.Results)
 			}
 		case *ast.AssignStmt:
@@ -75,7 +80,7 @@ func (ch checker) run(includeLocalErrors bool) (any, error) {
 		}
 
 		// Function bodies can also occur in declaration initializers.
-		return includeLocalErrors
+		return ch.includeLocalErrors
 	})
 
 	return nil, nil //nolint:nilnil // Integration interface of analysis.Analyzer.

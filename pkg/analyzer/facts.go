@@ -34,7 +34,7 @@ func isValidErrorArrayTypeName(s string) bool {
 		!slices.Contains(words[:last], "errors")
 }
 
-func isValidErrorVarName(s string) bool {
+func isValidSentinelErrorName(s string) bool {
 	if isInitialism(s) {
 		return true
 	}

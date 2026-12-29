@@ -17,10 +17,10 @@ $ errname ./...
 ```
 
 By default, `errname` checks package-level declarations. To also check local names, use
-[`-include-local-errors`](#local-error-names).
+[`-include-local-errors`](#local-error-names):
 
 ```sh
-$ errname -include-local-errors ./...
+$ errname -include-local-errors -local-errors-pattern='^.*\p{Ll}Err(or)?$' ./...
 ```
 
 ## Motivation
@@ -86,48 +86,34 @@ More examples in [tests](https://github.com/Antonboom/errname/blob/master/pkg/an
 
 ## Local error names
 
-The [Go naming convention](https://go.dev/wiki/Errors#naming) recommends `Err` or `err`
-for error variables but leaves the choice of a pattern for local names open.
-When we reviewed the Go and Kubernetes sources, we found that this choice varies by project.
-Even the Go standard library uses both `errRead` in [encoding/csv](https://go.dev/src/encoding/csv/reader.go#L304)
-and `readErr` in [os](https://go.dev/src/os/removeall_at.go#L111).
+The [Go naming convention](https://go.dev/wiki/Errors#naming) recommends `Err` or `err` for error variables
+but leaves the choice of a pattern for local names open. We found different styles across large codebases
+and even in Go's own source code, where both `errRead` and `readErr` appear.
 
-Since this is a matter of project style, local checks are off by default.
-Enable `-include-local-errors` to check names inside functions, methods, and closures.
+Since this is a matter of project style, local checks are **off by default**.
+
+Enable `-include-local-errors` to check names inside functions, methods and closures:
 
 ```sh
-$ errname -include-local-errors -local-errors-pattern='^.*\p{Ll}Err(or)?$' ./...
+$ errname -include-local-errors ./...
 $ errname -include-local-errors -local-errors-pattern='^err\p{Lu}.*$' ./...
-```
-
-```go
-func run() error {
-    type parseErr struct{ error }   // use parseError
-    _, validationError := validate() // use err or validationErr
-    return validationError
-}
 ```
 
 Use `-local-errors-pattern` to match local error variables and constants against a Go regular expression.
 
-| Pattern | Accepted names | Reported name |
-|---|---|---|
-| `^.*\p{Ll}Err$` (default) | `err`, `validationErr`, `ValidationErr` | `errValidation` |
-| `^.*\p{Ll}Err(or)?$` | `err`, `validationErr`, `validationError` | `errValidation` |
-| `^err\p{Lu}.*$` | `err`, `errValidation` | `validationErr`, `ErrValidation` |
+Some examples:
 
-`\p{Ll}` requires a lowercase letter immediately before `Err`. `\p{Lu}` requires an uppercase
-letter immediately after `err`. Both classes support Unicode. For example, `readHttpErr`
-matches the default pattern, while `readHTTPErr` and `read2Err` trigger a diagnostic.
+| Pattern                   | Accepted names                            | Reported name                      |
+|---------------------------|-------------------------------------------|------------------------------------|
+| `^.*\p{Ll}Err$` (default) | `err`, `validationErr`                    | `errValidation`, `validationError` |
+| `^.*\p{Ll}Err(or)?$`      | `err`, `validationErr`, `validationError` | `errValidation`                    |
+| `^err\p{Lu}.*$`           | `err`, `errValidation`                    | `validationErr`, `validationError` |
 
-The pattern takes effect only with `-include-local-errors`. Matching is case-sensitive by default.
-Use anchors to match the entire name. The single-case exception applies to every pattern.
+Names written entirely in lowercase or uppercase, such as `err` and `EOF`, are exempt from the pattern check.
 
-The flag covers local `var`, `const`, and `type` declarations, variables
-introduced by `:=` (including in `range`, `select`, and type switches),
-function parameters, and named results. Method receivers and reassignments are ignored.
-For a type switch, the name is checked once if the variable implements `error` in
-any case.
+The flag covers local `var`, `const`, and `type` declarations, variables introduced by `:=` (including in `range`,
+`select`, and type switches), function parameters, and named results. **Method receivers and reassignments are ignored**.
+For a type switch, the name is checked once if the variable implements `error` in any case.
 
 ## Assumptions
 
@@ -136,7 +122,7 @@ any case.
 
 <br>
 
-- Local declarations are checked only with `-include-local-errors`.
+- Local declarations are checked only with `-include-local-errors`. Method receivers and reassignments are ignored.
 - Initialisms are ignored. As a result, all identifiers in a single case are ignored:
 
 ```go

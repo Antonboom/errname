@@ -230,7 +230,7 @@ func Test_isValidErrorArrayTypeName(t *testing.T) {
 	}
 }
 
-func Test_isValidErrorVarName_validVars(t *testing.T) {
+func Test_isValidSentinelErrorName_validVars(t *testing.T) {
 	t.Parallel()
 
 	for _, tt := range []string{
@@ -560,13 +560,13 @@ func Test_isValidErrorVarName_validVars(t *testing.T) {
 		"errÉchec",
 		"ErrОшибка",
 	} {
-		if !isValidErrorVarName(tt) {
+		if !isValidSentinelErrorName(tt) {
 			t.Errorf("%q must be valid error var name", tt)
 		}
 	}
 }
 
-func Test_isValidErrorVarName_invalidVars(t *testing.T) {
+func Test_isValidSentinelErrorName_invalidVars(t *testing.T) {
 	t.Parallel()
 
 	for _, tt := range []string{
@@ -603,7 +603,7 @@ func Test_isValidErrorVarName_invalidVars(t *testing.T) {
 		"échecErr",
 		"ErrОшибкаErr",
 	} {
-		if isValidErrorVarName(tt) {
+		if isValidSentinelErrorName(tt) {
 			t.Errorf("%q must be invalid error var name", tt)
 		}
 	}

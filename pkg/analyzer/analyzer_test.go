@@ -12,6 +12,8 @@ const (
 )
 
 func TestErrName(t *testing.T) {
+	t.Parallel()
+
 	pkgs := []string{
 		"regular",
 		multiName,
@@ -23,6 +25,8 @@ func TestErrName(t *testing.T) {
 }
 
 func TestIncludeLocalErrors(t *testing.T) {
+	t.Parallel()
+
 	a := New()
 	if err := a.Flags.Set("include-local-errors", "true"); err != nil {
 		t.Fatal(err)
@@ -31,6 +35,8 @@ func TestIncludeLocalErrors(t *testing.T) {
 }
 
 func TestLocalErrorsPattern(t *testing.T) {
+	t.Parallel()
+
 	for _, tc := range []struct {
 		name    string
 		pattern string
@@ -43,6 +49,8 @@ func TestLocalErrorsPattern(t *testing.T) {
 		{"packageOnly", `^err\p{Lu}.*$`, false, []string{"regular", multiName}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+
 			a := New()
 			if err := a.Flags.Set("local-errors-pattern", tc.pattern); err != nil {
 				t.Fatal(err)
@@ -58,6 +66,8 @@ func TestLocalErrorsPattern(t *testing.T) {
 }
 
 func TestInvalidLocalErrorsPattern(t *testing.T) {
+	t.Parallel()
+
 	a := New()
 	if err := a.Flags.Set("local-errors-pattern", "["); err == nil {
 		t.Fatal("expected an error for an invalid regular expression")

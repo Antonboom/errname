@@ -17,7 +17,7 @@ type codeError string
 
 func (codeError) Error() string { return "" }
 
-func (mountError codeError) wrap(inputError error) (resultErr error) { // want "the local error name `inputError` should match the pattern"
+func (mountError codeError) wrap(inputError error) (resultErr error) { // want "^the local error name `inputError` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$` \\(check the config\\)$"
 	return inputError
 }
 
@@ -25,11 +25,11 @@ func (mountError *codeError) validWrap(inputErr error) (resultErr error) {
 	return inputErr
 }
 
-func run(errRead error) (ErrResult error) { // want "the local error name `errRead` should match the pattern" "the local error name `ErrResult` should match the pattern"
-	var errWrite, writeErr error     // want "the local error name `errWrite` should match the pattern"
-	const errCode codeError = "code" // want "the local error name `errCode` should match the pattern"
+func run(errRead error) (ErrResult error) { // want "^the local error name `errRead` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$` \\(check the config\\)$" "^the local error name `ErrResult` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$` \\(check the config\\)$"
+	var errWrite, writeErr error     // want "^the local error name `errWrite` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$` \\(check the config\\)$"
+	const errCode codeError = "code" // want "^the local error name `errCode` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$` \\(check the config\\)$"
 	const codeErr codeError = "code"
-	errParse := errors.New("parse") // want "the local error name `errParse` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$` \\(check the config\\)"
+	errParse := errors.New("parse") // want "^the local error name `errParse` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$` \\(check the config\\)$"
 	parseErr := errors.New("parse")
 	_, _, _, _ = errWrite, writeErr, errParse, parseErr
 	return errRead
@@ -43,20 +43,20 @@ func validRun(readErr error) (ResultErr error) {
 }
 
 func suffixBoundary(ошибкаErr, readHttpErr error) {
-	var readHTTPErr error // want "the local error name `readHTTPErr` should match the pattern"
-	var read2Err error    // want "the local error name `read2Err` should match the pattern"
-	var read_Err error    // want "the local error name `read_Err` should match the pattern"
+	var readHTTPErr error // want "^the local error name `readHTTPErr` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$` \\(check the config\\)$"
+	var read2Err error    // want "^the local error name `read2Err` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$` \\(check the config\\)$"
+	var read_Err error    // want "^the local error name `read_Err` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$` \\(check the config\\)$"
 	_, _, _ = readHTTPErr, read2Err, read_Err
 }
 
 func controlFlow(value any) {
-	for _, errLoop := range []error{} { // want "the local error name `errLoop` should match the pattern"
+	for _, errLoop := range []error{} { // want "^the local error name `errLoop` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$` \\(check the config\\)$"
 		_ = errLoop
 	}
 	for _, loopErr := range []error{} {
 		_ = loopErr
 	}
-	switch errCase := value.(type) { // want "the local error name `errCase` should match the pattern"
+	switch errCase := value.(type) { // want "^the local error name `errCase` should match the pattern `\\^\\.\\*\\\\p\\{Ll\\}Err\\$` \\(check the config\\)$"
 	case error:
 		_ = errCase
 	case codeError:

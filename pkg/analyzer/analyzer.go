@@ -125,7 +125,6 @@ func (ch checker) checkTypeSwitch(stmt *ast.TypeSwitchStmt) {
 	}
 }
 
-// checkValue reports whether a naming diagnostic was emitted.
 func (ch checker) checkValue(obj types.Object) bool {
 	if obj == nil || !typeImplementsError(obj.Type()) {
 		return false

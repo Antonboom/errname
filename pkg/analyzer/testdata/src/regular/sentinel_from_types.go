@@ -15,4 +15,8 @@ var (
 	dD error = someTypeWithoutPtr{} // want "the sentinel error name `dD` should conform to the `errXxx` format"
 
 	Alias = InvalidAddrErr // want "the sentinel error name `Alias` should conform to the `ErrXxx` format"
+
+	ErrInvalidAddr            = new(net.AddrError)
+	ErrInvalidAddrTyped error = new(net.AddrError)
+	ErrAddrAlias              = InvalidAddrErr
 )

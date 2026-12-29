@@ -25,20 +25,27 @@ var (
 	DErrr error = &SomeTypeWithPtr{}      // want "the sentinel error name `DErrr` should conform to the `ErrXxx` format"
 	EErrr error = SomeTypeWithoutPtr{}    // want "the sentinel error name `EErrr` should conform to the `ErrXxx` format"
 
-	ErrByAnonymousFunc = func() error { return nil }
-	ByAnonymousFuncErr = func() error { return io.EOF }() // want "the sentinel error name `ByAnonymousFuncErr` should conform to the `ErrXxx` format"
+	ErrByAnonymousFunc   = func() error { return nil }
+	ErrFromAnonymousFunc = func() error { return io.EOF }()
+	ByAnonymousFuncErr   = func() error { return io.EOF }() // want "the sentinel error name `ByAnonymousFuncErr` should conform to the `ErrXxx` format"
 )
 
 var (
 	InitializedLaterError            error              // want "the sentinel error name `InitializedLaterError` should conform to the `ErrXxx` format"
 	InitializedLaterImplicitError    SomeTypeWithoutPtr // want "the sentinel error name `InitializedLaterImplicitError` should conform to the `ErrXxx` format"
 	InitializedLaterImplicitPtrError *SomeTypeWithPtr   // want "the sentinel error name `InitializedLaterImplicitPtrError` should conform to the `ErrXxx` format"
+	ErrInitializedLater              error
+	ErrInitializedLaterImplicit      SomeTypeWithoutPtr
+	ErrInitializedLaterImplicitPtr   *SomeTypeWithPtr
 )
 
 func init() {
 	InitializedLaterError = newSomeTypeWithPtr()
 	InitializedLaterImplicitError = newSomeTypeWithoutPtr()
 	InitializedLaterImplicitPtrError = newSomeTypeWithPtr2()
+	ErrInitializedLater = newSomeTypeWithoutPtr2()
+	ErrInitializedLaterImplicit = newSomeTypeWithoutPtr()
+	ErrInitializedLaterImplicitPtr = newSomeTypeWithPtr2()
 }
 
 func newSomeTypeWithPtr() error {

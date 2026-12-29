@@ -6,6 +6,8 @@ import (
 )
 
 func Test_isValidErrorTypeName_validTypes(t *testing.T) {
+	t.Parallel()
+
 	for _, tt := range []string{
 		"AddrError",
 		"AmbiguousImportError",
@@ -165,6 +167,8 @@ func Test_isValidErrorTypeName_validTypes(t *testing.T) {
 }
 
 func Test_isValidErrorTypeName_invalidTypes(t *testing.T) {
+	t.Parallel()
+
 	for _, tt := range []string{
 		"AmbiguousImportErr",
 		"BuildErr",
@@ -190,6 +194,8 @@ func Test_isValidErrorTypeName_invalidTypes(t *testing.T) {
 }
 
 func Test_isValidErrorArrayTypeName(t *testing.T) {
+	t.Parallel()
+
 	for _, tt := range []string{
 		"ValidationErrors",
 		"validationErrors",
@@ -224,7 +230,9 @@ func Test_isValidErrorArrayTypeName(t *testing.T) {
 	}
 }
 
-func Test_isValidErrorVarName_validVars(t *testing.T) {
+func Test_isValidSentinelErrorName_validVars(t *testing.T) {
+	t.Parallel()
+
 	for _, tt := range []string{
 		"EOF",
 		"ErrAbortHandler",
@@ -552,13 +560,15 @@ func Test_isValidErrorVarName_validVars(t *testing.T) {
 		"errÉchec",
 		"ErrОшибка",
 	} {
-		if !isValidErrorVarName(tt) {
+		if !isValidSentinelErrorName(tt) {
 			t.Errorf("%q must be valid error var name", tt)
 		}
 	}
 }
 
-func Test_isValidErrorVarName_invalidVars(t *testing.T) {
+func Test_isValidSentinelErrorName_invalidVars(t *testing.T) {
+	t.Parallel()
+
 	for _, tt := range []string{
 		"Canceled",
 		"ERRORExec",
@@ -593,13 +603,15 @@ func Test_isValidErrorVarName_invalidVars(t *testing.T) {
 		"échecErr",
 		"ErrОшибкаErr",
 	} {
-		if isValidErrorVarName(tt) {
+		if isValidSentinelErrorName(tt) {
 			t.Errorf("%q must be invalid error var name", tt)
 		}
 	}
 }
 
 func Test_isInitialism(t *testing.T) {
+	t.Parallel()
+
 	for _, tt := range []struct {
 		in       string
 		expected bool
@@ -614,6 +626,8 @@ func Test_isInitialism(t *testing.T) {
 		{in: "badData", expected: false},
 	} {
 		t.Run(tt.in, func(t *testing.T) {
+			t.Parallel()
+
 			if isInitialism(tt.in) != tt.expected {
 				t.Fail()
 			}
@@ -622,6 +636,8 @@ func Test_isInitialism(t *testing.T) {
 }
 
 func Test_split(t *testing.T) {
+	t.Parallel()
+
 	for _, tt := range []struct {
 		in   string
 		want []string
@@ -634,6 +650,8 @@ func Test_split(t *testing.T) {
 		{"_badType", []string{"_bad", "type"}},
 	} {
 		t.Run(tt.in, func(t *testing.T) {
+			t.Parallel()
+
 			if got := split(tt.in); !slices.Equal(got, tt.want) {
 				t.Errorf("split(%q) = %q, want %q", tt.in, got, tt.want)
 			}

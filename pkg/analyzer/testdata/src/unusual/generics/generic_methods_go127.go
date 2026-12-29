@@ -13,6 +13,10 @@ type GenericReceiverErr struct{} // want "the error type name `GenericReceiverEr
 
 func (*GenericReceiverErr) Error() string { return "" }
 
+type GenericReceiverError struct{}
+
+func (*GenericReceiverError) Error() string { return "" }
+
 func (*GenericReceiverErr) Transform[T error](inputErr T) (outputErr T) {
 	return inputErr
 }

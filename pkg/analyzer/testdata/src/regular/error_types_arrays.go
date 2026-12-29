@@ -6,6 +6,9 @@ type ValidationErrors []string
 
 func (ve ValidationErrors) Error() string { return strings.Join(ve, "\n") }
 
+type ValidationAlias = ValidationErrors // want "the error type name `ValidationAlias` should conform to the `XxxErrors` or `XxxError` format"
+type OtherValidationErrors = ValidationErrors
+
 type validationErrors []string
 
 func (ve validationErrors) Error() string { return strings.Join(ve, "\n") }
@@ -13,6 +16,9 @@ func (ve validationErrors) Error() string { return strings.Join(ve, "\n") }
 type TenErrors [10]string
 
 func (te TenErrors) Error() string { return strings.Join(te[:], "\n") }
+
+type TenAlias = TenErrors // want "the error type name `TenAlias` should conform to the `XxxErrors` or `XxxError` format"
+type OtherTenErrors = TenErrors
 
 type tenErrors [10]string
 

@@ -2,7 +2,7 @@
 
 package local
 
-func (validator) transform[T error](inputErr T) (outputErr T) { // want "^the local error name `inputErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$" "^the local error name `outputErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+func (validator) transform[T error](inputErr T) (outputErr T) { // want "\\Qthe local error name `inputErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E" "\\Qthe local error name `outputErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 	return inputErr
 }
 

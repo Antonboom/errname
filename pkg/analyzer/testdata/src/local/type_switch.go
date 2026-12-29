@@ -1,7 +1,7 @@
 package local
 
 func typeSwitches(value any, errInput error) {
-	switch switchErr := value.(type) { // want "^the local error name `switchErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	switch switchErr := value.(type) { // want "\\Qthe local error name `switchErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 	case string:
 		_ = switchErr
 	case error:
@@ -34,7 +34,7 @@ func typeSwitches(value any, errInput error) {
 		_ = nonErrorValue
 	}
 
-	switch concreteErr := value.(type) { // want "^the local error name `concreteErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	switch concreteErr := value.(type) { // want "\\Qthe local error name `concreteErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 	case *requestError[int]:
 		_ = concreteErr
 	}
@@ -43,7 +43,7 @@ func typeSwitches(value any, errInput error) {
 		_ = errConcrete
 	}
 
-	switch multiCaseErr := errInput.(type) { // want "^the local error name `multiCaseErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	switch multiCaseErr := errInput.(type) { // want "\\Qthe local error name `multiCaseErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 	case codeError, *requestError[int]:
 		_ = multiCaseErr
 	}
@@ -52,7 +52,7 @@ func typeSwitches(value any, errInput error) {
 		_ = errMultiCase
 	}
 
-	switch nilCaseErr := errInput.(type) { // want "^the local error name `nilCaseErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	switch nilCaseErr := errInput.(type) { // want "\\Qthe local error name `nilCaseErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 	case nil:
 		_ = nilCaseErr
 	}
@@ -61,7 +61,7 @@ func typeSwitches(value any, errInput error) {
 		_ = errNilCase
 	}
 
-	switch defaultCaseErr := errInput.(type) { // want "^the local error name `defaultCaseErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	switch defaultCaseErr := errInput.(type) { // want "\\Qthe local error name `defaultCaseErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 	default:
 		_ = defaultCaseErr
 	}
@@ -74,7 +74,7 @@ func typeSwitches(value any, errInput error) {
 	case error:
 	}
 
-	switch _, initErr := validate(); guardErr := any(initErr).(type) { // want "^the local error name `initErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$" "^the local error name `guardErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	switch _, initErr := validate(); guardErr := any(initErr).(type) { // want "\\Qthe local error name `initErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E" "\\Qthe local error name `guardErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 	case error:
 		n, guardErr := validate()
 		_, _ = n, guardErr

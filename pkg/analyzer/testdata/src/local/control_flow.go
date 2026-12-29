@@ -1,19 +1,19 @@
 package local
 
 func controlFlow(ch <-chan error) {
-	if _, conditionErr := validate(); conditionErr != nil { // want "^the local error name `conditionErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	if _, conditionErr := validate(); conditionErr != nil { // want "\\Qthe local error name `conditionErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 		return
 	}
 	if _, errCondition := validate(); errCondition != nil {
 		return
 	}
 
-	for _, loopErr := validate(); loopErr != nil; loopErr = nil { // want "^the local error name `loopErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	for _, loopErr := validate(); loopErr != nil; loopErr = nil { // want "\\Qthe local error name `loopErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 	}
 	for _, errLoop := validate(); errLoop != nil; errLoop = nil {
 	}
 
-	switch _, switchErr := validate(); switchErr { // want "^the local error name `switchErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	switch _, switchErr := validate(); switchErr { // want "\\Qthe local error name `switchErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 	case nil:
 	}
 	switch _, errSwitch := validate(); errSwitch {
@@ -21,9 +21,9 @@ func controlFlow(ch <-chan error) {
 	}
 
 	select {
-	case receiveErr := <-ch: // want "^the local error name `receiveErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	case receiveErr := <-ch: // want "\\Qthe local error name `receiveErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 		_ = receiveErr
-	case receivedErr, ok := <-ch: // want "^the local error name `receivedErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	case receivedErr, ok := <-ch: // want "\\Qthe local error name `receivedErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 		_, _ = receivedErr, ok
 	case errReceive := <-ch:
 		_ = errReceive
@@ -31,21 +31,21 @@ func controlFlow(ch <-chan error) {
 		_, _ = errReceived, ok
 	}
 
-	for keyErr, valueErr := range map[error]error{} { // want "^the local error name `keyErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$" "^the local error name `valueErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	for keyErr, valueErr := range map[error]error{} { // want "\\Qthe local error name `keyErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E" "\\Qthe local error name `valueErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 		_, _ = keyErr, valueErr
 	}
 	for errKey, errValue := range map[error]error{} {
 		_, _ = errKey, errValue
 	}
 
-	for iteratorErr := range func(yield func(error) bool) { yield(nil) } { // want "^the local error name `iteratorErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	for iteratorErr := range func(yield func(error) bool) { yield(nil) } { // want "\\Qthe local error name `iteratorErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 		_ = iteratorErr
 	}
 	for errIterator := range func(yield func(error) bool) { yield(nil) } {
 		_ = errIterator
 	}
 
-	var assignedErr error // want "^the local error name `assignedErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+	var assignedErr error // want "\\Qthe local error name `assignedErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 	var errAssigned error
 	select {
 	case assignedErr = <-ch:
@@ -59,7 +59,7 @@ func controlFlow(ch <-chan error) {
 	_, _ = assignedErr, errAssigned
 }
 
-func constrained[ErrorType error](genericErr ErrorType) (errResult ErrorType) { // want "^the local error name `genericErr` should match the pattern `\\^\\[eE\\]rr\\\\p\\{Lu\\}\\.\\*\\$` \\(check the config\\)$"
+func constrained[ErrorType error](genericErr ErrorType) (errResult ErrorType) { // want "\\Qthe local error name `genericErr` should match the pattern `^[eE]rr\\p{Lu}.*$` (check the config)\\E"
 	return genericErr
 }
 

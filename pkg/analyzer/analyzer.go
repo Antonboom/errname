@@ -13,20 +13,20 @@ import (
 
 // New returns new errname analyzer.
 func New() *analysis.Analyzer {
-	var includeLocalScopes bool
+	var includeLocalErrors bool
 	var pattern regexp.Regexp
 	a := &analysis.Analyzer{
 		Name: "errname",
 		Doc:  "Checks that sentinel errors are prefixed with the `Err` and error types are suffixed with the `Error`.",
 		Run: func(pass *analysis.Pass) (any, error) {
-			return checker{pass: pass, pattern: &pattern}.run(includeLocalScopes)
+			return checker{pass: pass, pattern: &pattern}.run(includeLocalErrors)
 		},
 		Requires: []*analysis.Analyzer{inspect.Analyzer},
 	}
-	a.Flags.BoolVar(&includeLocalScopes, "include-local-scopes", false,
+	a.Flags.BoolVar(&includeLocalErrors, "include-local-errors", false,
 		"also check local error variables, constants, and types")
 	a.Flags.TextVar(&pattern, "local-errors-pattern", regexp.MustCompile(`^.*\p{Ll}Err$`),
-		"regular expression for local error names with -include-local-scopes")
+		"regular expression for local error names with -include-local-errors")
 	return a
 }
 
@@ -35,7 +35,7 @@ type checker struct {
 	pattern *regexp.Regexp
 }
 
-func (ch checker) run(includeLocalScopes bool) (any, error) {
+func (ch checker) run(includeLocalErrors bool) (any, error) {
 	insp := ch.pass.ResultOf[inspect.Analyzer].(*inspector.Inspector)
 
 	insp.Root().Inspect([]ast.Node{
@@ -55,11 +55,11 @@ func (ch checker) run(includeLocalScopes bool) (any, error) {
 		case *ast.TypeSpec:
 			ch.checkType(v)
 		case *ast.FuncDecl:
-			if includeLocalScopes {
+			if includeLocalErrors {
 				ch.checkFieldLists(v.Type.Params, v.Type.Results)
 			}
 		case *ast.FuncLit:
-			if includeLocalScopes {
+			if includeLocalErrors {
 				ch.checkFieldLists(v.Type.Params, v.Type.Results)
 			}
 		case *ast.AssignStmt:
@@ -75,7 +75,7 @@ func (ch checker) run(includeLocalScopes bool) (any, error) {
 		}
 
 		// Function bodies can also occur in declaration initializers.
-		return includeLocalScopes
+		return includeLocalErrors
 	})
 
 	return nil, nil //nolint:nilnil // Integration interface of analysis.Analyzer.

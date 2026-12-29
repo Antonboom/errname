@@ -17,10 +17,10 @@ $ errname ./...
 ```
 
 By default, `errname` checks package-level declarations. To also check local names, use
-[`-include-local-scopes`](#local-error-names).
+[`-include-local-errors`](#local-error-names).
 
 ```sh
-$ errname -include-local-scopes ./...
+$ errname -include-local-errors ./...
 ```
 
 ## Motivation
@@ -93,11 +93,11 @@ Even the Go standard library uses both `errRead` in [encoding/csv](https://go.de
 and `readErr` in [os](https://go.dev/src/os/removeall_at.go#L111).
 
 Since this is a matter of project style, local checks are off by default.
-Enable `-include-local-scopes` to check names inside functions, methods, and closures.
+Enable `-include-local-errors` to check names inside functions, methods, and closures.
 
 ```sh
-$ errname -include-local-scopes -local-errors-pattern='^.*\p{Ll}Err(or)?$' ./...
-$ errname -include-local-scopes -local-errors-pattern='^err\p{Lu}.*$' ./...
+$ errname -include-local-errors -local-errors-pattern='^.*\p{Ll}Err(or)?$' ./...
+$ errname -include-local-errors -local-errors-pattern='^err\p{Lu}.*$' ./...
 ```
 
 ```go
@@ -120,7 +120,7 @@ Use `-local-errors-pattern` to match local error variables and constants against
 letter immediately after `err`. Both classes support Unicode. For example, `readHttpErr`
 matches the default pattern, while `readHTTPErr` and `read2Err` trigger a diagnostic.
 
-The pattern takes effect only with `-include-local-scopes`. Matching is case-sensitive by default.
+The pattern takes effect only with `-include-local-errors`. Matching is case-sensitive by default.
 Use anchors to match the entire name. The single-case exception applies to every pattern.
 
 The flag covers local `var`, `const`, and `type` declarations, variables
@@ -136,7 +136,7 @@ any case.
 
 <br>
 
-- Local declarations are checked only with `-include-local-scopes`.
+- Local declarations are checked only with `-include-local-errors`.
 - Initialisms are ignored. As a result, all identifiers in a single case are ignored:
 
 ```go
@@ -197,7 +197,7 @@ func (ve ValidationErrors) Error() string { /*...*/ }
   <summary>Golang source code</summary>
 
 ```text
-$ errname -include-local-scopes ./src/...
+$ errname -include-local-errors ./src/...
 go/src/archive/zip/reader_test.go:1312:6: the local error name `errRepeat` should match the pattern `^.*\p{Ll}Err$` (check the config)
 go/src/bufio/scan_test.go:308:5: the sentinel error name `testError` should conform to the `errXxx` format
 go/src/context/context.go:168:5: the sentinel error name `Canceled` should conform to the `ErrXxx` format
@@ -307,7 +307,7 @@ go/src/strconv/strconv_test.go:136:5: the local error name `errUint64` should ma
   <summary>Kubernetes</summary>
 
 ```text
-$ errname -include-local-scopes ./...
+$ errname -include-local-errors ./...
 kubernetes/cmd/kubeadm/app/apis/kubeadm/validation/validation.go:78:9: the local error name `certError` should match the pattern `^.*\p{Ll}Err$` (check the config)
 kubernetes/cmd/kubeadm/app/constants/constants_test.go:153:19: the local error name `actualWarning` should match the pattern `^.*\p{Ll}Err$` (check the config)
 kubernetes/cmd/kubeadm/app/constants/constants_test.go:153:34: the local error name `actualError` should match the pattern `^.*\p{Ll}Err$` (check the config)
@@ -357,7 +357,7 @@ kubernetes/pkg/kubelet/volumemanager/volume_manager_fake.go:41:93: the local err
   <summary>Traefik</summary>
 
 ```text
-$ errname -include-local-scopes ./...
+$ errname -include-local-errors ./...
 traefik/cmd/healthcheck/healthcheck.go:29:9: the local error name `errPing` should match the pattern `^.*\p{Ll}Err$` (check the config)
 traefik/cmd/traefik/traefik.go:150:11: the local error name `errHealthCheck` should match the pattern `^.*\p{Ll}Err$` (check the config)
 traefik/integration/access_log_test.go:717:9: the local error name `errStat` should match the pattern `^.*\p{Ll}Err$` (check the config)
@@ -385,7 +385,7 @@ traefik/pkg/types/tls.go:37:9: the local error name `errCA` should match the pat
   <summary>Terraform</summary>
 
 ```text
-$ errname -include-local-scopes ./...
+$ errname -include-local-errors ./...
 terraform/internal/addrs/checkable.go:97:13: the local error name `parseDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
 terraform/internal/addrs/move_endpoint_module_test.go:256:17: the local error name `hclDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)
 terraform/internal/addrs/parse_ref_test.go:134:15: the local error name `travDiags` should match the pattern `^.*\p{Ll}Err$` (check the config)

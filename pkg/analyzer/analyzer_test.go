@@ -22,9 +22,9 @@ func TestErrName(t *testing.T) {
 	analysistest.Run(t, analysistest.TestData(), New(), pkgs...)
 }
 
-func TestIncludeLocalScopes(t *testing.T) {
+func TestIncludeLocalErrors(t *testing.T) {
 	a := New()
-	if err := a.Flags.Set("include-local-scopes", "true"); err != nil {
+	if err := a.Flags.Set("include-local-errors", "true"); err != nil {
 		t.Fatal(err)
 	}
 	analysistest.Run(t, analysistest.TestData(), a, localSuffix, multiName)
@@ -48,7 +48,7 @@ func TestLocalErrorsPattern(t *testing.T) {
 				t.Fatal(err)
 			}
 			if tc.locals {
-				if err := a.Flags.Set("include-local-scopes", "true"); err != nil {
+				if err := a.Flags.Set("include-local-errors", "true"); err != nil {
 					t.Fatal(err)
 				}
 			}
